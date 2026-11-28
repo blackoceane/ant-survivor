@@ -6,7 +6,7 @@ const SCENE_OPTIONS = preload("res://Menus/options.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	$CenterContainer/VBoxContainer/StartButton.grab_focus()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -33,3 +33,11 @@ func _on_options_button_pressed() -> void:
 # Quand les Options disparaissent (bouton RETOUR), on réaffiche nos boutons.
 func _on_options_fermees() -> void:
 	$CenterContainer.visible = true
+	$CenterContainer/VBoxContainer/StartButton.grab_focus()
+
+
+# QUITTER : petit clic, puis on ferme le jeu.
+func _on_quit_button_pressed() -> void:
+	$MenuClic.play()
+	await $MenuClic.finished
+	get_tree().quit()

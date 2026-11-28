@@ -87,8 +87,7 @@ text = "INSTRUCTIONS"
 
 [node name="Leaderboard" type="Button" parent="CenterContainer/VBoxContainer" unique_id=385270217]
 layout_mode = 2
-text = "LEARDERBOARD
-"
+text = "LEADERBOARD"
 
 [node name="RetourButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=389580727]
 layout_mode = 2

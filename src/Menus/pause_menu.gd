@@ -9,11 +9,14 @@ func _ready() -> void:
 	visible = false
 
 
+
+
 # Quand on appuie sur P (action "pause"), on met en pause ou on reprend.
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
 		if get_tree().paused and not visible:
-			return   # le jeu est figé par autre chose (le Game Over) : P ne fait rien
+			return   # le jeu est figé par autre chose (le Game Over) : P ne f
+
 		basculer_pause()
 
 
@@ -22,6 +25,8 @@ func basculer_pause() -> void:
 	fermer_options()
 	get_tree().paused = not get_tree().paused
 	visible = get_tree().paused
+	if visible:
+		$CenterContainer/VBoxContainer/ContinuerButton.grab_focus()   # au clavier : CONTINUER est choisi
 
 
 func _on_continuer_button_pressed() -> void:
@@ -63,6 +68,7 @@ func _on_options_button_pressed() -> void:
 # Quand les Options disparaissent (bouton RETOUR), on réaffiche nos boutons.
 func _on_options_fermees() -> void:
 	$CenterContainer.visible = true
+	$CenterContainer/VBoxContainer/OptionsButton.grab_focus()   # on revient sur le bouton OPTIONS
 
 
 # Si on rappuie sur P pendant que les Options sont ouvertes, on les ferme aussi.

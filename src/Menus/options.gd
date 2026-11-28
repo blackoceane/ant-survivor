@@ -8,6 +8,8 @@ func _ready() -> void:
 	$CenterContainer/VBoxContainer/LigneMusique/SliderMusique.set_value_no_signal(volume_du_bus("Musique"))
 	$CenterContainer/VBoxContainer/LigneEffets/SliderEffets.set_value_no_signal(volume_du_bus("Effets"))
 	$CenterContainer/VBoxContainer/MuetCheck.set_pressed_no_signal(AudioServer.is_bus_mute(0))
+	$CenterContainer/VBoxContainer/LigneMusique/SliderMusique.grab_focus()   # au clavier : le curseur de la musique est choisi
+
 
 
 # Donne le volume d'un bus en pourcentage (0 à 100), pour placer le curseur.
@@ -47,6 +49,7 @@ func _on_instructions_button_pressed() -> void:
 	instructions.tree_exited.connect(_on_instructions_fermees)
 
 
-# Quand les Options disparaissent (bouton RETOUR), on réaffiche nos boutons.
+# Quand les Instructions disparaissent (bouton RETOUR), on réaffiche nos boutons.
 func _on_instructions_fermees() -> void:
-	$CenterContainer.visible = true	
+	$CenterContainer.visible = true
+	$CenterContainer/VBoxContainer/InstructionsButton.grab_focus()   # on revient sur le bouton INSTRUCTIONS
