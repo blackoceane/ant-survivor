@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://yari8b4wcuwi" path="res://assets/images/jardin/fourmiliere.png" id="1_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
-size = Vector2(177, 93)
+size = Vector2(230, 93)
 
 [node name="Fourmiliere" type="StaticBody2D" unique_id=221289015]
 
@@ -12,5 +12,5 @@ texture = ExtResource("1_tex")
 offset = Vector2(0, -53)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=68012630]
-position = Vector2(0, -17)
+position = Vector2(-5, -19)
 shape = SubResource("RectangleShape2D_1")

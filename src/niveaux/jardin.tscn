@@ -4,15 +4,15 @@
 [ext_resource type="PackedScene" uid="uid://bu1g2xtnsn4ud" path="res://obstacles/gros_caillou.tscn" id="2_bk0dg"]
 [ext_resource type="PackedScene" path="res://obstacles/touffe_herbe.tscn" id="3_no81i"]
 [ext_resource type="PackedScene" path="res://obstacles/marguerite.tscn" id="4_aotqc"]
-[ext_resource type="PackedScene" path="res://obstacles/tronc_creux.tscn" id="5_6hly1"]
+[ext_resource type="PackedScene" uid="uid://y35wvag4vtee" path="res://obstacles/tronc_creux.tscn" id="5_6hly1"]
 [ext_resource type="PackedScene" path="res://obstacles/trefle.tscn" id="6_47xik"]
-[ext_resource type="PackedScene" path="res://obstacles/champignon.tscn" id="7_gdyc7"]
-[ext_resource type="PackedScene" path="res://obstacles/feuille.tscn" id="8_qjq6u"]
-[ext_resource type="PackedScene" path="res://obstacles/cailloux.tscn" id="9_vtnla"]
+[ext_resource type="PackedScene" uid="uid://b58ahqy4h1wra" path="res://obstacles/champignon.tscn" id="7_gdyc7"]
+[ext_resource type="PackedScene" uid="uid://2sam4v4oikg7" path="res://obstacles/feuille.tscn" id="8_qjq6u"]
+[ext_resource type="PackedScene" uid="uid://cx7pj47dgjvrw" path="res://obstacles/cailloux.tscn" id="9_vtnla"]
 [ext_resource type="PackedScene" path="res://obstacles/gland.tscn" id="10_1qtn6"]
-[ext_resource type="PackedScene" path="res://obstacles/coquille.tscn" id="11_hnd8j"]
-[ext_resource type="PackedScene" path="res://obstacles/capsule.tscn" id="12_7sdq1"]
-[ext_resource type="PackedScene" path="res://obstacles/fourmiliere.tscn" id="13_cfhhf"]
+[ext_resource type="PackedScene" uid="uid://w7lfo6rjuee0" path="res://obstacles/coquille.tscn" id="11_hnd8j"]
+[ext_resource type="PackedScene" uid="uid://pt07p8utdjv4" path="res://obstacles/capsule.tscn" id="12_7sdq1"]
+[ext_resource type="PackedScene" uid="uid://csi0j3pyswld3" path="res://obstacles/fourmiliere.tscn" id="13_cfhhf"]
 [ext_resource type="PackedScene" path="res://obstacles/pesticide.tscn" id="14_pbqp5"]
 [ext_resource type="PackedScene" uid="uid://dbf6kr3yrbo1y" path="res://fourmi_enemi.tscn" id="15_bk0dg"]
 [ext_resource type="PackedScene" uid="uid://dqhtv7liebwgw" path="res://fourmi_ami.tscn" id="15_sqabi"]
@@ -332,7 +332,7 @@ fourmi = NodePath("../fourmi_ami")
 [node name="@CollisionShape2D@3" type="CollisionShape2D" parent="PorteFourmiliere" unique_id=968773971]
 shape = SubResource("CircleShape2D_4vmua")
 
-[node name="Message" type="Label" parent="PorteFourmiliere"]
+[node name="Message" type="Label" parent="PorteFourmiliere" unique_id=1537909634]
 visible = false
 z_index = 10
 offset_left = -160.0

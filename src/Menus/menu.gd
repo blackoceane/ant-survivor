@@ -6,6 +6,9 @@ const SCENE_OPTIONS = preload("res://Menus/options.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Classement.en_cours = false   # dans le menu, le chrono de la partie est arrêté
+	# CONTINUER n'apparaît que s'il existe une sauvegarde
+	$CenterContainer/VBoxContainer/ContinuerButton.visible = Classement.a_une_sauvegarde()
 	$CenterContainer/VBoxContainer/StartButton.grab_focus()
 
 
@@ -17,6 +20,7 @@ func _process(delta: float) -> void:
 func _on_start_button_pressed() -> void:
 	$MenuClic.play()
 	await $MenuClic.finished
+	Classement.nouvelle_partie()   # le chrono du leaderboard repart de zéro
 	get_tree().change_scene_to_file("res://main.tscn")
 
 
@@ -41,3 +45,10 @@ func _on_quit_button_pressed() -> void:
 	$MenuClic.play()
 	await $MenuClic.finished
 	get_tree().quit()
+
+
+# CONTINUER : on reprend la partie sauvegardée (niveau + chrono).
+func _on_continuer_button_pressed() -> void:
+	$MenuClic.play()
+	await $MenuClic.finished
+	Classement.continuer_partie()
