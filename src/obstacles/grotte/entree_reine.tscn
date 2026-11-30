@@ -1,11 +1,17 @@
 [gd_scene format=3 uid="uid://d1as156flye15"]
 
 [ext_resource type="Texture2D" uid="uid://dyre7c7fodwx0" path="res://assets/images/grotte/entree_reine.png" id="1_tex"]
+[ext_resource type="Script" path="res://scripts/entree_reine.gd" id="2_script"]
+[ext_resource type="FontFile" uid="uid://dfn10b7rfyy70" path="res://assets/font/LuckiestGuy-Regular.ttf" id="3_police"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(76, 37)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_zone"]
+size = Vector2(110, 75)
+
 [node name="EntreeReine" type="StaticBody2D" unique_id=1576911896]
+script = ExtResource("2_script")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1477879673]
 texture = ExtResource("1_tex")
@@ -14,3 +20,26 @@ offset = Vector2(0, -35)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2111074818]
 position = Vector2(1, -19)
 shape = SubResource("RectangleShape2D_1")
+
+[node name="Zone" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Zone"]
+position = Vector2(1, -12)
+shape = SubResource("RectangleShape2D_zone")
+
+[node name="Message" type="Label" parent="."]
+visible = false
+z_index = 10
+offset_left = -180.0
+offset_top = -120.0
+offset_right = 180.0
+offset_bottom = -90.0
+theme_override_colors/font_color = Color(1, 0.95686275, 0.8392157, 1)
+theme_override_colors/font_outline_color = Color(0.23137255, 0.12156863, 0.05490196, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("3_police")
+theme_override_font_sizes/font_size = 16
+text = "IL TE FAUT LES 5 AMAS DE GRAINES !"
+horizontal_alignment = 1
+
+[connection signal="body_entered" from="Zone" to="." method="_on_zone_body_entered"]

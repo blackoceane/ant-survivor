@@ -6,9 +6,11 @@ signal mort
 @export var bullet_scene : PackedScene
 var shoot_interval : float = 1.0 / 3.0  # 3 graines par seconde au maximum
 var last_shot : float = 0.0             # Chronomètre pour le tir
-var vie : int = 5                       # nombre de cœurs
-var morsures : int = 0                  # morsures reçues depuis le dernier cœur perdu
-const MORSURES_PAR_COEUR : int = 5      # il faut 5 morsures pour perdre un cœur
+var vie : int = 5                       
+var morsures : int = 0                  
+const MORSURES_PAR_COEUR : int = 5      
+var amas_ramasse : int = 0                 
+const AMAS_A_TROUVER : int = 5      
 
 func _ready() -> void:
 	anim = $AnimatedSprite2D

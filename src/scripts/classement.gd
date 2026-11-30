@@ -11,7 +11,7 @@ const SCENE_RECORD = "res://Menus/nouveau_record.tscn"
 
 # SAUVEGARDE DE LA PARTIE (un seul emplacement, pas de nom) : le niveau atteint + le chrono.
 const FICHIER_PARTIE = "user://sauvegarde.json"
-const SCENES_NIVEAUX = {1: "res://main.tscn", 2: "res://niveaux/grotte.tscn"}
+const SCENES_NIVEAUX = {1: "res://main.tscn", 2: "res://niveaux/grotte.tscn", 3: "res://niveaux/salle_reine.tscn"}   # 3 : pas encore créée
 
 var temps : float = 0.0           # secondes écoulées depuis JOUER
 var en_cours : bool = false       # vrai pendant une partie (faux dans les menus)
@@ -97,4 +97,6 @@ func continuer_partie() -> void:
 	en_cours = true
 	var niveau : int = int(donnees["niveau"])     # le JSON rend 2.0 : on le remet en nombre entier
 	get_tree().paused = false
+	if not ResourceLoader.exists(SCENES_NIVEAUX.get(niveau, "")):
+		niveau = 2                                  # sécurité : scène introuvable -> on reprend à la grotte
 	get_tree().change_scene_to_file(SCENES_NIVEAUX[niveau])

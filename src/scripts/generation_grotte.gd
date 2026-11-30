@@ -12,6 +12,7 @@ extends Node2D
 @export var marge : int = 6             # épaisseur de terre autour de la grotte (comme le sol du jardin, tout l'écran est rempli)
 @export var nb_cracheuses : int = 6      # fourmis qui crachent de l'acide de loin
 @export var nb_pas_cracheuses : int = 8 # fourmis zombies qui mordent
+const SCENE_AMAS = preload("res://amas_graines.tscn")
 const SCENE_PAS_CRACHEUSE = preload("res://fourmi_enemi.tscn")
 const SCENE_CRACHEUSE = preload("res://fourmi_enemi_cracheuse.tscn")
 const DIRECTIONS = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
@@ -45,9 +46,10 @@ func _ready() -> void:
 	placer_joueur()
 	placer_entree_reine()
 	placer_obstacles()
-	placer_fourmis(SCENE_PAS_CRACHEUSE, nb_pas_cracheuses)
-	placer_fourmis(SCENE_CRACHEUSE, nb_cracheuses)
-	$HUD/MarginContainer/VBoxContainer/LabelMission.text = "MISSION : EXPLORE LA FOURMILIÈRE"
+	placer_au_hasard(SCENE_PAS_CRACHEUSE, nb_pas_cracheuses)
+	placer_au_hasard(SCENE_CRACHEUSE, nb_cracheuses)
+	placer_au_hasard(SCENE_AMAS, $Player.AMAS_A_TROUVER)   # les 5 amas de graines guérisseuses
+	$HUD/MarginContainer/VBoxContainer/LabelMission.text = "AMAS DE GRAINES : 0 / %d" % $Player.AMAS_A_TROUVER
 	cacher_titre()
 
 
@@ -144,7 +146,7 @@ func cacher_titre() -> void:
 # Pose nb_cracheuses fourmis cracheuses sur des cases de sol au hasard, loin du départ.
 # Pose « nombre » fourmis de la scène « scene » sur des cases de sol au hasard, loin du départ.
 # On l'appelle deux fois dans _ready() : une fois pour les zombies, une fois pour les cracheuses.
-func placer_fourmis(scene : PackedScene, nombre : int) -> void:
+func placer_au_hasard(scene : PackedScene, nombre : int) -> void:
 	var cases : Array = cases_sol.keys()     # la liste de toutes les cases de sol
 	var placees : int = 0                    # combien on en a déjà posé
 	while placees < nombre:

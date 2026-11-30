@@ -4,6 +4,7 @@
 [ext_resource type="Theme" uid="uid://6kd3134gk7a8" path="res://new_theme.tres" id="1_theme"]
 [ext_resource type="FontFile" uid="uid://dfn10b7rfyy70" path="res://assets/font/LuckiestGuy-Regular.ttf" id="2_font"]
 [ext_resource type="AudioStream" uid="uid://d3tm8l4tu2o2c" path="res://assets/Sons/kenney_interface-sounds/Audio/click_005.ogg" id="4_xjvvv"]
+[ext_resource type="AudioStream" uid="uid://d3b7q17wf16nk" path="res://assets/Sons/menu.mp3" id="5_musique"]
 
 [node name="Options" type="Control" unique_id=2011736920]
 layout_mode = 3
@@ -92,6 +93,10 @@ text = "LEADERBOARD"
 [node name="RetourButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=389580727]
 layout_mode = 2
 text = "RETOUR"
+
+[node name="MusiqueOptions" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_musique")
+bus = &"Musique"
 
 [node name="SonClic" type="AudioStreamPlayer" parent="." unique_id=120619520]
 stream = ExtResource("4_xjvvv")

@@ -10,6 +10,10 @@ func _ready() -> void:
 	$CenterContainer/VBoxContainer/LigneEffets/SliderEffets.set_value_no_signal(volume_du_bus("Effets"))
 	$CenterContainer/VBoxContainer/MuetCheck.set_pressed_no_signal(AudioServer.is_bus_mute(0))
 	$CenterContainer/VBoxContainer/LigneMusique/SliderMusique.grab_focus()   # au clavier : le curseur de la musique est choisi
+	# Ouvertes depuis la PAUSE, la musique du niveau est figée : les Options ont alors leur propre musique,
+	# pour qu'on entende tout de suite l'effet des curseurs. Depuis le menu principal, sa musique joue déjà.
+	if get_tree().paused:
+		$MusiqueOptions.play()
 
 
 
