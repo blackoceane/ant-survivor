@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d1as156flye15"]
 
 [ext_resource type="Texture2D" uid="uid://dyre7c7fodwx0" path="res://assets/images/grotte/entree_reine.png" id="1_tex"]
-[ext_resource type="Script" path="res://scripts/entree_reine.gd" id="2_script"]
+[ext_resource type="Script" path="res://obstacles/grotte/entree_reine.gd" id="2_script"]
 [ext_resource type="FontFile" uid="uid://dfn10b7rfyy70" path="res://assets/font/LuckiestGuy-Regular.ttf" id="3_police"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]

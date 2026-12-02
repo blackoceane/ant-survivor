@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bn82buuo34gb"]
+
+[ext_resource type="Script" uid="uid://bqwjojm8ehwxn" path="res://objets/amas_graines.gd" id="1_2ng3u"]
+[ext_resource type="Texture2D" uid="uid://n6fdw11pms77" path="res://assets/images/amas_graines.png" id="2_3an2r"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ramasser"]
+radius = 15.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6wyxk"]
+atlas = ExtResource("2_3an2r")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iqosj"]
+atlas = ExtResource("2_3an2r")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n0lda"]
+atlas = ExtResource("2_3an2r")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dctbr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6wyxk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iqosj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n0lda")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
+
+[node name="AmasGraines" type="Area2D" unique_id=53386421]
+script = ExtResource("1_2ng3u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1366576992]
+shape = SubResource("CircleShape2D_ramasser")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1497814381]
+sprite_frames = SubResource("SpriteFrames_dctbr")
+autoplay = "default"
+frame_progress = 0.2631953
