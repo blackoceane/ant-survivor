@@ -62,7 +62,7 @@ DE GRAINES 🌱 DANS LA GROTTE, PUIS SOIGNE LA REINE 👑 !
 🚪 START + SELECT : QUITTER LE JEU
 
 ❤️ 5 MORSURES = 1 CŒUR EN MOINS
-🟣 ATTENTION À LA BARRE D'INFECTION DE LA REINE !"
+  ATTENTION À LA BARRE D'INFECTION DE LA REINE ! !!!!!!"
 horizontal_alignment = 1
 
 [node name="RetourButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=389580727]
