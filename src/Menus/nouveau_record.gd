@@ -19,9 +19,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("bas"):
 		lettres[case_choisie] = (lettres[case_choisie] + 25) % 26    # avant A, on revient à Z
 	elif event.is_action_pressed("droite"):
-		case_choisie = min(case_choisie + 1, 2)
+		case_choisie = mini(case_choisie + 1, 2)
 	elif event.is_action_pressed("gauche"):
-		case_choisie = max(case_choisie - 1, 0)
+		case_choisie = maxi(case_choisie - 1, 0)
 	elif event.is_action_pressed("ui_accept"):
 		valider()
 		return

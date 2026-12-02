@@ -49,3 +49,4 @@ func update(_delta: float) -> void:
 	else:
 		fourmi.anim.flip_h = false
 		fourmi.anim.play("walk_down")
+		

@@ -1,0 +1,8 @@
+extends BaseState
+class_name ReineGuerieIdle
+
+@export var reineguerie : ReineGuerie
+
+func enter():
+	reineguerie.velocity = Vector2.ZERO
+	reineguerie.anim.play("idle")   # elle respire, calme

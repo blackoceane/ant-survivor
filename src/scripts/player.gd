@@ -34,7 +34,6 @@ func shoot() -> void:
 # Appelée par le lance-pierre bonus quand l'enfant le ramasse : il tire plus souvent
 func ameliorer_lance_pierre() -> void:
 	shoot_interval = 1.0 / 5.0          # 5 graines par seconde au lieu de 3
-	print("Nouveau lance-pierre : l'enfant tire plus vite !")
 
 # Appelée par une fourmi zombie à la fin de sa morsure
 func perdre_vie() -> void:

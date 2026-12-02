@@ -1,0 +1,53 @@
+{
+  "character": {
+    "id": "1cb9a02f-f979-4bdb-9be8-bf7054e58e83",
+    "name": "Idle",
+    "prompt": "Pixel art sprite sheet of ONE character for a 2D top-down game: a healed queen ant.\n\nCHARACTER: one single cartoon queen ant, healed and healthy, same species and same cozy style as a friendly little red ant hero: glossy warm red-brown body with three round segments, a noticeably larger and longer abdomen like a real queen ant, big kind shiny eyes, gentle relieved smile, two curved antennae, six thin legs, a soft green leaf scarf around the neck, a small natural crown made of tiny pink flower petals and one green leaf on her head (no gold, no metal), standing upright, calm and graceful, cute chibi proportions.\n\nSTYLE: cozy Stardew Valley pixel art, low top-down 3/4 view, clean dark outline, soft warm lighting from the top-left, limited warm palette (red-brown, ochre, leaf green, soft pink), crisp pixels, no blur, no anti-aliasing, no gradients.\n\nSHEET LAYOUT: transparent background. A perfect grid of square cells of 64 x 64 pixels, 9 columns and 6 rows, sheet size 576 x 384 pixels. The character is centered in every cell, same size and same position in every cell, feet near the bottom of the cell, nothing touches the cell borders, no grid lines drawn.\nRow 1: the character standing still facing 8 directions, in this order: south, south-east, east, north-east, north, north-west, west, south-west (8 cells, last cell empty).\nRow 2: idle animation facing south, 6 frames: breathing calmly, antennae gently moving, peaceful (last 3 cells empty).\nRow 3: walking animation facing south, 6 frames, slow and graceful steps (last 3 cells empty).\nRow 4: walking animation facing east, 6 frames, slow and graceful steps (last 3 cells empty).\nRow 5: walking animation facing north, 6 frames, slow and graceful steps (last 3 cells empty).\nRow 6: thank-you animation facing south, 9 frames: she slowly bows her head to say thank you, then lifts it and smiles warmly.\n\nAVOID: mushrooms, parasite, fungus, purple, glowing green eyes, zombie, scary, dark mood, gold crown, jewels, throne, chair, t",
+    "size": {
+      "width": 64,
+      "height": 64
+    },
+    "directions": 8,
+    "view": "low top-down"
+  },
+  "spritesheet": {
+    "path": "Pixel_art_sprite_sheet_o-Idle.png",
+    "cell_size": {
+      "width": 64,
+      "height": 64
+    },
+    "sheet_size": {
+      "width": 960,
+      "height": 128
+    },
+    "columns": 15,
+    "pivot": "cell-center",
+    "rows": [
+      {
+        "row": 0,
+        "type": "rotations",
+        "frame_count": 8,
+        "directions": [
+          "south",
+          "south-east",
+          "east",
+          "north-east",
+          "north",
+          "north-west",
+          "west",
+          "south-west"
+        ]
+      },
+      {
+        "row": 1,
+        "type": "animation",
+        "frame_count": 15,
+        "animation": "Idle Long",
+        "animation_group_id": "8f8aba03-acc5-466a-bf93-d565ce8ceee8",
+        "direction": "south"
+      }
+    ]
+  },
+  "export_version": "1.0",
+  "export_date": "2026-12-01T18:03:19.779460+00:00"
+}

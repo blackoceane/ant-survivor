@@ -1,8 +1,6 @@
 extends Area2D
 class_name AmasGraines
 
-@export var nb_amas_graines : int = 5
-const SCENE_AMAS = preload("res://amas_graines.tscn")
 # Un amas de graines guérisseuses : l'enfant le ramasse en marchant dessus.
 
 func _ready() -> void:

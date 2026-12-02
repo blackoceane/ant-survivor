@@ -12,11 +12,6 @@ func _ready() -> void:
 	$CenterContainer/VBoxContainer/StartButton.grab_focus()
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-
 func _on_start_button_pressed() -> void:
 	$MenuClic.play()
 	await $MenuClic.finished

@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://cs1nd0racae1h" path="res://assets/images/personnages/Pixel_art_sprite_sheet_o-Idle.png" id="1_reine"]
+[ext_resource type="Script" uid="uid://hb2e0oodqb8r" path="res://scripts/state_machine.gd" id="2_machine"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sud"]
+atlas = ExtResource("1_reine")
+region = Rect2(0, 0, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sud_est"]
+atlas = ExtResource("1_reine")
+region = Rect2(56, 0, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_est"]
+atlas = ExtResource("1_reine")
+region = Rect2(112, 0, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nord_est"]
+atlas = ExtResource("1_reine")
+region = Rect2(168, 0, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nord"]
+atlas = ExtResource("1_reine")
+region = Rect2(224, 0, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nord_ouest"]
+atlas = ExtResource("1_reine")
+region = Rect2(280, 0, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ouest"]
+atlas = ExtResource("1_reine")
+region = Rect2(336, 0, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sud_ouest"]
+atlas = ExtResource("1_reine")
+region = Rect2(392, 0, 56, 56)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_guerie"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sud")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pattes"]
+size = Vector2(22, 8)
+
+[node name="ReineGuerie" type="CharacterBody2D"]
+scale = Vector2(4.57, 4.57)
+motion_mode = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_guerie")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 20)
+shape = SubResource("RectangleShape2D_pattes")
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("2_machine")
+
+[node name="Idle" type="Node" parent="StateMachine"]

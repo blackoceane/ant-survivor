@@ -20,8 +20,8 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	# On mesure la mémoire tout le temps, même panneau caché, pour que min et max soient justes.
 	var memoire : float = OS.get_static_memory_usage() / 1048576.0   # octets -> mégaoctets (1 Mo = 1 048 576 octets)
-	memoire_min = min(memoire_min, memoire)
-	memoire_max = max(memoire_max, memoire)
+	memoire_min = minf(memoire_min, memoire)
+	memoire_max = maxf(memoire_max, memoire)
 
 	if not visible:
 		return                                # panneau caché : inutile de réécrire le texte

@@ -55,7 +55,7 @@ func ajouter(nom : String, secondes : float) -> void:
 # Transforme des secondes en texte « mm:ss » (comme le chrono du HUD).
 func en_texte(secondes : float) -> String:
 	var s : int = int(secondes)
-	return "%02d:%02d" % [s / 60, s % 60]
+	return "%02d:%02d" % [floori(s / 60.0), s % 60]   # minutes (arrondi vers le bas) : secondes
 
 
 func sauvegarder() -> void:
