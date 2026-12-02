@@ -19,8 +19,7 @@ func afficher() -> void:
 func _on_recommencer_button_pressed() -> void:
 	$GameOverClic.play()
 	await $GameOverClic.finished
-	get_tree().paused = false   # sinon la nouvelle partie commencerait figée
-	get_tree().reload_current_scene()
+	Classement.recommencer_niveau()   # chrono remis au début du niveau + niveau rechargé
 
 
 func _on_menu_button_pressed() -> void:

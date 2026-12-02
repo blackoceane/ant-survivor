@@ -299,19 +299,24 @@ position = Vector2(1700, 330)
 position = Vector2(930, 560)
 
 [node name="Fourmi_enemi" parent="." unique_id=1892291953 instance=ExtResource("15_bk0dg")]
+texture_filter = 1
 position = Vector2(930, 505)
 
 [node name="Fourmi_enemi2" parent="." unique_id=1206682388 instance=ExtResource("15_bk0dg")]
+texture_filter = 1
 position = Vector2(924, 519)
 objet_a_lacher = ExtResource("16_lancepierre")
 
 [node name="Fourmi_enemi3" parent="." unique_id=1164328634 instance=ExtResource("15_bk0dg")]
+texture_filter = 1
 position = Vector2(879, 523)
 
 [node name="Fourmi_enemi4" parent="." unique_id=2029333032 instance=ExtResource("15_bk0dg")]
+texture_filter = 1
 position = Vector2(882, 508)
 
 [node name="Fourmi_enemi5" parent="." unique_id=645084329 instance=ExtResource("15_bk0dg")]
+texture_filter = 1
 position = Vector2(911, 495)
 
 [node name="fourmi_ami" parent="." unique_id=1166429517 instance=ExtResource("15_sqabi")]

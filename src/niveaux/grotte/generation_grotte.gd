@@ -32,6 +32,7 @@ const OBSTACLES = [
 	preload("res://obstacles/grotte/goutte.tscn"),
 ]
 const SCENE_ENTREE_REINE = preload("res://obstacles/grotte/entree_reine.tscn")
+const SCENE_AMIE = preload("res://personnages/fourmi_amie/fourmi_ami.tscn")
 
 @onready var sol : TileMapLayer = $Sol
 
@@ -51,6 +52,7 @@ func _ready() -> void:
 	placer_au_hasard(SCENE_AMAS, $Player.AMAS_A_TROUVER)   # les 5 amas de graines guérisseuses
 	$HUD/MarginContainer/VBoxContainer/LabelMission.text = "AMAS DE GRAINES : 0 / %d" % $Player.AMAS_A_TROUVER
 	cacher_titre()
+	histoire_debut()
 
 
 # ALGORITHME 1 — la marche aléatoire.
@@ -156,3 +158,32 @@ func placer_au_hasard(scene : PackedScene, nombre : int) -> void:
 			f.global_position = sol.to_global(sol.map_to_local(case))
 			$Enemies.add_child(f)
 			placees += 1                            # une de plus !
+
+
+# HISTOIRE (moment 3) : l'amie fourmi est à côté de l'enfant, elle explique la mission,
+# puis elle part prévenir les autres et disparaît.
+func histoire_debut() -> void:
+	var amie = SCENE_AMIE.instantiate()
+	amie.get_node("StateMachine").free()      # ici elle ne combat pas : c'est nous qui la faisons bouger
+	amie.global_position = $Player.global_position + Vector2(36, 0)   # juste à droite de l'enfant
+	add_child(amie)
+	amie.get_node("CollisionShape2D").disabled = true   # elle ne bloque pas l'enfant
+	amie.anim.play("idle_left")               # elle regarde l'enfant
+
+	await get_tree().create_timer(0.6).timeout   # on laisse voir la grotte avant de parler
+	await Dialogue.dire([
+		["L'AMIE FOURMI", "Voilà la fourmilière. Il fait sombre, reste près de moi."],
+		["L'AMIE FOURMI", "Nos réserves de graines guérisseuses sont cachées dans les galeries."],
+		["L'AMIE FOURMI", "Trouve les 5 amas : sans eux, impossible de soigner la reine."],
+		["ABDOUL", "Et toi ? Tu ne viens pas ?"],
+		["L'AMIE FOURMI", "Je dois prévenir les autres. On se retrouve plus bas. Courage !"],
+	])
+
+	# Elle part vers la droite en devenant transparente, puis on l'enlève.
+	amie.anim.play("walk_right")
+	var t = create_tween()
+	t.tween_property(amie, "global_position", amie.global_position + Vector2(200, 0), 2.0)
+	t.parallel().tween_property(amie, "modulate:a", 0.0, 2.0)
+	await t.finished
+	amie.queue_free()
+

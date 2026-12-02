@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bxdc0midrwi2b"]
+
+[ext_resource type="Texture2D" uid="uid://dwnljgi8useaq" path="res://assets/images/interface/parchemin.png" id="1_w68ti"]
+
+[sub_resource type="SystemFont" id="SystemFont_slxaj"]
+font_names = PackedStringArray("Calisto MT")
+font_italic = true
+
+[node name="Dialogue" type="CanvasLayer" unique_id=1484841588]
+
+[node name="Parchemin" type="NinePatchRect" parent="." unique_id=1674830647]
+texture_filter = 1
+offset_left = 20.0
+offset_top = 240.0
+offset_right = 620.0
+offset_bottom = 350.0
+texture = ExtResource("1_w68ti")
+patch_margin_left = 16
+patch_margin_top = 8
+patch_margin_right = 16
+patch_margin_bottom = 8
+
+[node name="Nom" type="Label" parent="Parchemin" unique_id=1182466153]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 12.0
+offset_right = 560.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(0.5411765, 0.23137255, 0.07058824, 1)
+theme_override_fonts/font = SubResource("SystemFont_slxaj")
+theme_override_font_sizes/font_size = 18
+text = "ABDOUL"
+
+[node name="Texte" type="Label" parent="Parchemin" unique_id=190047070]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 38.0
+offset_right = 560.0
+offset_bottom = 98.0
+theme_override_colors/font_color = Color(0.23137255, 0.13725491, 0.078431375, 1)
+theme_override_fonts/font = SubResource("SystemFont_slxaj")
+theme_override_font_sizes/font_size = 16
+text = "Tiens bon, je vais te sauver !
+"
+autowrap_mode = 3
+
+[node name="Suite" type="Label" parent="Parchemin" unique_id=313032570]
+layout_mode = 0
+offset_left = 548.0
+offset_top = 82.0
+offset_right = 568.0
+offset_bottom = 127.0
+theme_override_colors/font_color = Color(0.5411765, 0.23137255, 0.07058824, 1)
+theme_override_fonts/font = SubResource("SystemFont_slxaj")
+theme_override_font_sizes/font_size = 16
+text = "▼
+"
+autowrap_mode = 3

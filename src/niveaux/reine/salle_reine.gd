@@ -11,6 +11,10 @@ func _ready() -> void:
 	$HUD/MarginContainer/VBoxContainer/LabelMission.text = "MISSION : SOIGNE LA REINE !"
 	$Infection/Message.text = "APPUIE SUR E POUR SOIGNER LA REINE !"
 	await get_tree().create_timer(2.0).timeout # attendre 2 secondes puis faire disparaitre le titre doucement
+	await Dialogue.dire([
+		["ABDOUL", "C'est elle... la reine. La maladie l'a prise, elle aussi."],
+		["ABDOUL", "Je dois l'assommer avec mes graines, puis la soigner avec la touche E !"],
+	])
 	create_tween().tween_property( $Titre/Label , "modulate:a" , 0.0 , 1.0 ) # le titre devient transparent en 1 seconde
 
 
@@ -22,7 +26,7 @@ func _process(delta: float) -> void:
 	if temps_restant <= 0 :
 		fini = true
 		$Infection/Message.visible = false
-		print("Fin 2 : la reine est perdue")
+		aller_a_la_fin("res://interface/fins/fin_2_oeuf.tscn", 1.0)
 		return
 
 	#  SOIGNER
@@ -34,6 +38,12 @@ func _process(delta: float) -> void:
 			reine.guerir()                         # la reine zombie est remplacée par la reine guérie
 			fini = true                            # le chrono s'arrête
 			$Infection/Message.visible = false
-			print("Fin 1 : la reine est guerie")
+			aller_a_la_fin("res://interface/fins/fin_1_guerie.tscn", 2.5)
 	else:
 		$Infection/Message.visible = false
+
+
+# Attend un peu (pour voir ce qui se passe), puis ouvre la scène de fin.
+func aller_a_la_fin(chemin : String, attente : float) -> void:
+	await get_tree().create_timer(attente).timeout   # attendre quelques secondes
+	get_tree().change_scene_to_file(chemin)          # changer de scène vers « chemin »

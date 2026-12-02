@@ -40,16 +40,19 @@ func update(_delta: float) -> void:
 	else:
 		reine.velocity = Vector2.ZERO
 
-	# 5. Animations
-	if reine.velocity == Vector2.ZERO:
-		reine.anim.flip_h = false
-		reine.anim.play("idle")
-	elif (abs(dir.x) > abs(dir.y)):
-		reine.anim.play("walk_right")
+	# 5. Animations : elle regarde TOUJOURS l'enfant, même à l'arrêt (sinon elle ne se retourne pas)
+	var nom : String
+	if (abs(dir.x) > abs(dir.y)):
+		nom = "walk_right"
 		reine.anim.flip_h = dir.x < 0   # pas de walk_left : on retourne walk_right
 	elif (dir.y < 0):
+		nom = "walk_up"
 		reine.anim.flip_h = false
-		reine.anim.play("walk_up")
 	else:
+		nom = "walk_down"
 		reine.anim.flip_h = false
-		reine.anim.play("walk_down")
+	if reine.velocity == Vector2.ZERO:
+		reine.anim.animation = nom      # à l'arrêt : la bonne direction...
+		reine.anim.pause()              # ...mais immobile (1re image)
+	else:
+		reine.anim.play(nom)            # en mouvement : elle marche

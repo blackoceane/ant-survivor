@@ -34,6 +34,7 @@ tile_set = ExtResource("2_tileset")
 y_sort_enabled = true
 
 [node name="Player" parent="." unique_id=1514981873 instance=ExtResource("4_player")]
+texture_filter = 1
 motion_mode = 1
 
 [node name="HUD" parent="." unique_id=461035997 instance=ExtResource("5_hud")]
@@ -62,7 +63,7 @@ vertical_alignment = 1
 [node name="Enemies" type="Node2D" parent="." unique_id=1579478371]
 y_sort_enabled = true
 
-[node name="MusiqueGrotte" type="AudioStreamPlayer" parent="."]
+[node name="MusiqueGrotte" type="AudioStreamPlayer" parent="." unique_id=1750573277]
 stream = ExtResource("8_musique")
 autoplay = true
 bus = &"Musique"

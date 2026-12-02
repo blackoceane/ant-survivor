@@ -102,6 +102,7 @@ tile_map_data = PackedByteArray("AAD8//z/AAADAAAAAAD9//z/AAADAAAAAAD+//z/AAADAAA
 tile_set = SubResource("TileSet_dctbr")
 
 [node name="Siege" type="StaticBody2D" parent="." unique_id=1173191161]
+texture_filter = 1
 position = Vector2(882, 440)
 
 [node name="Sprite2D" type="Sprite2D" parent="Siege" unique_id=924421294]
@@ -231,6 +232,7 @@ position = Vector2(476, 657)
 position = Vector2(1380, 677)
 
 [node name="Player" parent="." unique_id=1708040358 instance=ExtResource("17_xl3xl")]
+texture_filter = 1
 position = Vector2(896, 933)
 motion_mode = 1
 
@@ -251,6 +253,7 @@ mouse_filter = 2
 y_sort_enabled = true
 
 [node name="Reine" parent="Enemies" unique_id=1715548069 instance=ExtResource("21_wm6id")]
+texture_filter = 1
 position = Vector2(896, 627)
 delai_tir = 1.2
 vitesse = 40.0

@@ -15,11 +15,26 @@ const SCENES_NIVEAUX = {1: "res://main.tscn", 2: "res://niveaux/grotte/grotte.ts
 
 var temps : float = 0.0           # secondes écoulées depuis JOUER
 var en_cours : bool = false       # vrai pendant une partie (faux dans les menus)
+var temps_debut_niveau : float = 0.0   # le chrono au moment où le niveau actuel a commencé
 var scores : Array = []           # ex. [{"nom": "OCE", "temps": 312.4}, ...] du meilleur au moins bon
 
 
 func _ready() -> void:
 	charger()
+	# À chaque nouvelle scène (niveau suivant, triche, continuer...), on note le chrono de départ.
+	get_tree().scene_changed.connect(_on_scene_changed)
+
+
+func _on_scene_changed() -> void:
+	temps_debut_niveau = temps
+
+
+# RECOMMENCER (Game Over ou Pause) : le chrono revient à ce qu'il était au début du niveau
+# (0 dans le jardin), puis on recharge le niveau.
+func recommencer_niveau() -> void:
+	temps = temps_debut_niveau
+	get_tree().paused = false
+	get_tree().reload_current_scene()
 
 
 # Le chrono avance seulement pendant une partie. Ce nœud se met en pause avec le jeu

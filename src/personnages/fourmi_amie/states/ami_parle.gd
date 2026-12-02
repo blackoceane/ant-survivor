@@ -5,11 +5,11 @@ class_name AmiParle
 
 func enter():
 	fourmi.velocity = Vector2.ZERO
-	fourmi.anim.play("idle_down")   # pendant le dialogue elle est en idle
+	fourmi.anim.play("idle_down")   # elle attend que l'enfant vienne la chercher
 
 func update(_delta: float) -> void:
-	# Le dialogue démarre tout seul quand l'enfant est proche (pas de bouton)
-	if (fourmi.distance_player() < fourmi.distance_parler and not fourmi.dialogue_fini):
-		fourmi.dialogue_fini = true   # sera remplacé par la vraie boîte de dialogue
-	if (fourmi.dialogue_fini):
+	# Quand l'enfant arrive près d'elle, elle le suit.
+	# (Le dialogue se fait plus tard, devant l'entrée de la grotte : porte_grotte.gd)
+	if (fourmi.distance_player() < fourmi.distance_parler):
+		fourmi.dialogue_fini = true
 		Transitioned.emit(self, "Suit")

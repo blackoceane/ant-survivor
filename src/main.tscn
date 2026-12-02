@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://pt38fg52qkn8"]
 
+[ext_resource type="Script" uid="uid://cwwi8rxshmdvo" path="res://niveaux/jardin/histoire_jardin.gd" id="9_histoire"]
 [ext_resource type="PackedScene" uid="uid://cbj7wxvn5eqmu" path="res://niveaux/jardin/jardin.tscn" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://2ac0bwgjeva4" path="res://personnages/enfant/player.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://2bf5oeas5f0m" path="res://interface/hud/hud.tscn" id="2_hud"]
@@ -7,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://interface/menus/game_over.tscn" id="4_gameover"]
 
 [node name="world" type="Node2D" unique_id=1068572960]
+script = ExtResource("9_histoire")
 y_sort_enabled = true
 
 [node name="Jardin" parent="." unique_id=336641800 instance=ExtResource("1_0xm2m")]

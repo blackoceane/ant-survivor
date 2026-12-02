@@ -37,8 +37,7 @@ func _on_continuer_button_pressed() -> void:
 func _on_recommencer_button_pressed() -> void:
 	$PauseClic.play()
 	await $PauseClic.finished
-	get_tree().paused = false
-	get_tree().reload_current_scene()
+	Classement.recommencer_niveau()   # chrono remis au début du niveau + niveau rechargé
 
 
 func _on_menu_button_pressed() -> void:
