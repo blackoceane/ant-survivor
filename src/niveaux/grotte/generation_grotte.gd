@@ -1,8 +1,8 @@
 extends Node2D
 
 # NIVEAU 2 : la grotte des fourmis.
-# Les galeries sont créées par une MARCHE ALÉATOIRE (algorithme 1) :
-# un « creuseur » part du centre et fait des pas au hasard (haut, bas, gauche, droite).
+# Les galeries sont créées par une MARCHE ALÉATOIRE 
+# un  creuseur part du centre et fait des pas au hasard (haut, bas, gauche, droite).
 # Chaque case où il passe devient du SOL. Les cases autour du sol deviennent des MURS.
 # À chaque partie (et à chaque RECOMMENCER), la grotte est différente.
 

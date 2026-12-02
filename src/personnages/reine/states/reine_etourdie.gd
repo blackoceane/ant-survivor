@@ -2,7 +2,7 @@ extends BaseState
 class_name ReineEtourdie
 
 @export var reine : ReineZombie
-@export var duree : float = 5.0     # secondes sonnée
+@export var duree : float = 3.5     # secondes sonnée
 var temps : float = 0.0             # le chronomètre
 
 

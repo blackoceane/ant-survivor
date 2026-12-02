@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://h6dnsip006fk3"]
+
+[ext_resource type="Texture2D" uid="uid://0u2hbs3e2l3u" path="res://assets/images/reine/cocons.png" id="1_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(43, 13)
+
+[node name="Cocons" type="StaticBody2D" unique_id=962524475]
+scale = Vector2(1.5, 1.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1279913224]
+texture = ExtResource("1_tex")
+offset = Vector2(0, -16.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=696654991]
+position = Vector2(0, -6.5)
+shape = SubResource("RectangleShape2D_1")

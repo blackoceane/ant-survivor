@@ -1,0 +1,429 @@
+[gd_scene format=4 uid="uid://dptv4j725nhhp"]
+
+[ext_resource type="Texture2D" uid="uid://c0mrn37lpy5bf" path="res://assets/images/grotte/tuiles_grotte.png" id="1_1ujfd"]
+[ext_resource type="Texture2D" uid="uid://bfe01l881q2w4" path="res://assets/images/grotte/pierre.png" id="2_pr8wn"]
+[ext_resource type="Texture2D" uid="uid://1vtp2aikwo4m" path="res://assets/images/reine/siege_reine.png" id="3_s8nf7"]
+[ext_resource type="PackedScene" uid="uid://x5hh6455tfjgv" path="res://obstacles/reine/champignons_ambre.tscn" id="2_champi"]
+[ext_resource type="PackedScene" uid="uid://h6dnsip006fk3" path="res://obstacles/reine/cocons.tscn" id="3_cocons"]
+[ext_resource type="PackedScene" uid="uid://lqsaj19xui7d4" path="res://obstacles/reine/graines_tas.tscn" id="4_graine"]
+[ext_resource type="PackedScene" uid="uid://i2r1wyojfljoo" path="res://obstacles/reine/larves.tscn" id="5_larves"]
+[ext_resource type="PackedScene" uid="uid://dgaj9gxbenyjq" path="res://obstacles/reine/miellat.tscn" id="6_miella"]
+[ext_resource type="PackedScene" uid="uid://0000g50dmen3k" path="res://obstacles/reine/nourriture.tscn" id="7_nourri"]
+[ext_resource type="PackedScene" uid="uid://efr5edt3sywb4" path="res://obstacles/reine/oeufs_infectes.tscn" id="8_oeufs_"]
+[ext_resource type="PackedScene" uid="uid://71kvj61ceuvw6" path="res://obstacles/reine/oeufs_tas.tscn" id="9_oeufs_"]
+[ext_resource type="PackedScene" uid="uid://4xtplpft86v3s" path="res://obstacles/reine/parasites_moyen.tscn" id="10_parasi"]
+[ext_resource type="PackedScene" uid="uid://pf2dhod0docis" path="res://obstacles/reine/parasites_rideau.tscn" id="11_parasi"]
+[ext_resource type="PackedScene" uid="uid://bcvad3sruc7o0" path="res://obstacles/grotte/pierre.tscn" id="12_pierre"]
+[ext_resource type="PackedScene" uid="uid://htlgmxgedn692" path="res://obstacles/reine/pilier_racines.tscn" id="13_pilier"]
+[ext_resource type="PackedScene" uid="uid://uj0de9gxd7ncf" path="res://obstacles/reine/siege_reine.tscn" id="14_siege_"]
+[ext_resource type="PackedScene" uid="uid://k8bn8xj9b8tfq" path="res://obstacles/reine/spores_orange.tscn" id="15_spores"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pr8wn"]
+texture = ExtResource("1_1ujfd")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+4:1/0 = 0
+4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+5:1/0 = 0
+5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+6:1/0 = 0
+6:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+7:1/0 = 0
+7:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+8:1/0 = 0
+8:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+9:1/0 = 0
+9:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+10:1/0 = 0
+10:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+11:1/0 = 0
+11:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+12:1/0 = 0
+12:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+13:1/0 = 0
+13:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+14:1/0 = 0
+14:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+15:1/0 = 0
+15:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[sub_resource type="TileSet" id="TileSet_dctbr"]
+tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_pr8wn")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dctbr"]
+size = Vector2(449, 74)
+
+[node name="salle_reine" type="Node2D" unique_id=525065507]
+y_sort_enabled = true
+
+[node name="Sol" type="TileMapLayer" parent="." unique_id=1994861265]
+z_index = -1
+tile_map_data = PackedByteArray("AAD9//3/AAADAAAAAAD+//3/AAADAAAAAAD///3/AAADAAAAAAAAAP3/AAADAAAAAAABAP3/AAADAAAAAAACAP3/AAADAAAAAAADAP3/AAADAAAAAAAEAP3/AAADAAAAAAAFAP3/AAADAAAAAAAGAP3/AAADAAAAAAAHAP3/AAADAAAAAAAIAP3/AAADAAAAAAAJAP3/AAADAAAAAAAKAP3/AAADAAAAAAALAP3/AAADAAAAAAAMAP3/AAADAAAAAAANAP3/AAADAAAAAAAOAP3/AAADAAAAAAAPAP3/AAADAAAAAAAQAP3/AAADAAAAAAARAP3/AAADAAAAAAASAP3/AAADAAAAAAATAP3/AAADAAAAAAAUAP3/AAADAAAAAAAVAP3/AAADAAAAAAAWAP3/AAADAAAAAAD9//7/AAADAAAAAAD+//7/AAADAAAAAAD///7/AAADAAAAAAAAAP7/AAADAAAAAAABAP7/AAADAAAAAAACAP7/AAADAAAAAAADAP7/AAADAAAAAAAEAP7/AAADAAAAAAAFAP7/AAADAAAAAAAGAP7/AAADAAAAAAAHAP7/AAADAAAAAAAIAP7/AAADAAAAAAAJAP7/AAADAAAAAAAKAP7/AAADAAAAAAALAP7/AAADAAAAAAAMAP7/AAADAAAAAAANAP7/AAADAAAAAAAOAP7/AAADAAAAAAAPAP7/AAADAAAAAAAQAP7/AAADAAAAAAARAP7/AAADAAAAAAASAP7/AAADAAAAAAATAP7/AAADAAAAAAAUAP7/AAADAAAAAAAVAP7/AAADAAAAAAAWAP7/AAADAAAAAAD9////AAADAAAAAAD+////AAADAAAAAAD/////AAADAAAAAAAAAP//AAADAAAAAAABAP//AAADAAAAAAACAP//AAADAAAAAAADAP//AAADAAAAAAAEAP//AAADAAAAAAAFAP//AAADAAAAAAAGAP//AAADAAAAAAAHAP//AAADAAAAAAAIAP//AAADAAAAAAAJAP//AAADAAAAAAAKAP//AAADAAAAAAALAP//AAADAAAAAAAMAP//AAADAAAAAAANAP//AAADAAAAAAAOAP//AAADAAAAAAAPAP//AAADAAAAAAAQAP//AAADAAAAAAARAP//AAADAAAAAAASAP//AAADAAAAAAATAP//AAADAAAAAAAUAP//AAADAAAAAAAVAP//AAADAAAAAAAWAP//AAADAAAAAAD9/wAAAAADAAAAAAD+/wAAAAADAAAAAAD//wAAAAADAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAABAAAAAAAEAAAAAAABAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAACAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAACAAAAAAALAAAAAAAAAAAAAAAMAAAAAAACAAAAAAANAAAAAAAAAAAAAAAOAAAAAAABAAAAAAAPAAAAAAAAAAAAAAAQAAAAAAABAAAAAAARAAAAAAACAAAAAAASAAAAAAAAAAAAAAATAAAAAAABAAAAAAAUAAAAAAADAAAAAAAVAAAAAAADAAAAAAAWAAAAAAADAAAAAAD9/wEAAAADAAAAAAD+/wEAAAADAAAAAAD//wEAAAADAAAAAAAAAAEAAAABAAAAAAABAAEAAAAAAAAAAAACAAEAAAABAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAGAAEAAAACAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAABAAAAAAAJAAEAAAACAAAAAAAKAAEAAAABAAAAAAALAAEAAAACAAAAAAAMAAEAAAAAAAAAAAANAAEAAAACAAAAAAAOAAEAAAAAAAAAAAAPAAEAAAACAAAAAAAQAAEAAAACAAAAAAARAAEAAAAAAAAAAAASAAEAAAAAAAAAAAATAAEAAAAAAAAAAAAUAAEAAAADAAAAAAAVAAEAAAADAAAAAAAWAAEAAAADAAAAAAD9/wIAAAADAAAAAAD+/wIAAAADAAAAAAD//wIAAAADAAAAAAAAAAIAAAACAAAAAAABAAIAAAAAAAAAAAACAAIAAAABAAAAAAADAAIAAAAAAAAAAAAEAAIAAAAAAAAAAAAFAAIAAAAAAAAAAAAGAAIAAAAAAAAAAAAHAAIAAAAAAAAAAAAIAAIAAAAAAAAAAAAJAAIAAAACAAAAAAAKAAIAAAABAAAAAAALAAIAAAACAAAAAAAMAAIAAAACAAAAAAANAAIAAAACAAAAAAAOAAIAAAABAAAAAAAPAAIAAAAAAAAAAAAQAAIAAAACAAAAAAARAAIAAAACAAAAAAASAAIAAAACAAAAAAATAAIAAAAAAAAAAAAUAAIAAAADAAAAAAAVAAIAAAADAAAAAAAWAAIAAAADAAAAAAD9/wMAAAADAAAAAAD+/wMAAAADAAAAAAD//wMAAAADAAAAAAAAAAMAAAABAAAAAAABAAMAAAAAAAAAAAACAAMAAAACAAAAAAADAAMAAAAAAAAAAAAEAAMAAAAAAAAAAAAFAAMAAAAAAAAAAAAGAAMAAAACAAAAAAAHAAMAAAACAAAAAAAIAAMAAAAAAAAAAAAJAAMAAAACAAAAAAAKAAMAAAAAAAAAAAALAAMAAAAAAAAAAAAMAAMAAAAAAAAAAAANAAMAAAABAAAAAAAOAAMAAAACAAAAAAAPAAMAAAAAAAAAAAAQAAMAAAABAAAAAAARAAMAAAAAAAAAAAASAAMAAAABAAAAAAATAAMAAAAAAAAAAAAUAAMAAAADAAAAAAAVAAMAAAADAAAAAAAWAAMAAAADAAAAAAD9/wQAAAADAAAAAAD+/wQAAAADAAAAAAD//wQAAAADAAAAAAAAAAQAAAACAAAAAAABAAQAAAACAAAAAAACAAQAAAAAAAAAAAADAAQAAAACAAAAAAAEAAQAAAAAAAAAAAAFAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAAHAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAJAAQAAAAAAAAAAAAKAAQAAAABAAAAAAALAAQAAAAAAAAAAAAMAAQAAAAAAAAAAAANAAQAAAACAAAAAAAOAAQAAAAAAAAAAAAPAAQAAAACAAAAAAAQAAQAAAACAAAAAAARAAQAAAAAAAAAAAASAAQAAAAAAAAAAAATAAQAAAAAAAAAAAAUAAQAAAADAAAAAAAVAAQAAAADAAAAAAAWAAQAAAADAAAAAAD9/wUAAAADAAAAAAD+/wUAAAADAAAAAAD//wUAAAADAAAAAAAAAAUAAAABAAAAAAABAAUAAAAAAAAAAAACAAUAAAAAAAAAAAADAAUAAAABAAAAAAAEAAUAAAACAAAAAAAFAAUAAAAAAAAAAAAGAAUAAAAAAAAAAAAHAAUAAAABAAAAAAAIAAUAAAAAAAAAAAAJAAUAAAAAAAAAAAAKAAUAAAACAAAAAAALAAUAAAAAAAAAAAAMAAUAAAAAAAAAAAANAAUAAAAAAAAAAAAOAAUAAAAAAAAAAAAPAAUAAAAAAAAAAAAQAAUAAAAAAAAAAAARAAUAAAABAAAAAAASAAUAAAABAAAAAAATAAUAAAAAAAAAAAAUAAUAAAADAAAAAAAVAAUAAAADAAAAAAAWAAUAAAADAAAAAAD9/wYAAAADAAAAAAD+/wYAAAADAAAAAAD//wYAAAADAAAAAAAAAAYAAAABAAAAAAABAAYAAAAAAAAAAAACAAYAAAABAAAAAAADAAYAAAAAAAAAAAAEAAYAAAABAAAAAAAFAAYAAAABAAAAAAAGAAYAAAAAAAAAAAAHAAYAAAAAAAAAAAAIAAYAAAABAAAAAAAJAAYAAAACAAAAAAAKAAYAAAAAAAAAAAALAAYAAAAAAAAAAAAMAAYAAAAAAAAAAAANAAYAAAAAAAAAAAAOAAYAAAAAAAAAAAAPAAYAAAAAAAAAAAAQAAYAAAAAAAAAAAARAAYAAAAAAAAAAAASAAYAAAAAAAAAAAATAAYAAAAAAAAAAAAUAAYAAAADAAAAAAAVAAYAAAADAAAAAAAWAAYAAAADAAAAAAD9/wcAAAADAAAAAAD+/wcAAAADAAAAAAD//wcAAAADAAAAAAAAAAcAAAABAAAAAAABAAcAAAAAAAAAAAACAAcAAAAAAAAAAAADAAcAAAABAAAAAAAEAAcAAAAAAAAAAAAFAAcAAAAAAAAAAAAGAAcAAAACAAAAAAAHAAcAAAAAAAAAAAAIAAcAAAAAAAAAAAAJAAcAAAAAAAAAAAAKAAcAAAABAAAAAAALAAcAAAAAAAAAAAAMAAcAAAAAAAAAAAANAAcAAAAAAAAAAAAOAAcAAAACAAAAAAAPAAcAAAAAAAAAAAAQAAcAAAACAAAAAAARAAcAAAAAAAAAAAASAAcAAAAAAAAAAAATAAcAAAABAAAAAAAUAAcAAAADAAAAAAAVAAcAAAADAAAAAAAWAAcAAAADAAAAAAD9/wgAAAADAAAAAAD+/wgAAAADAAAAAAD//wgAAAADAAAAAAAAAAgAAAACAAAAAAABAAgAAAAAAAAAAAACAAgAAAAAAAAAAAADAAgAAAAAAAAAAAAEAAgAAAAAAAAAAAAFAAgAAAAAAAAAAAAGAAgAAAACAAAAAAAHAAgAAAACAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAAAAAAAAAAKAAgAAAACAAAAAAALAAgAAAABAAAAAAAMAAgAAAACAAAAAAANAAgAAAAAAAAAAAAOAAgAAAAAAAAAAAAPAAgAAAAAAAAAAAAQAAgAAAABAAAAAAARAAgAAAAAAAAAAAASAAgAAAAAAAAAAAATAAgAAAAAAAAAAAAUAAgAAAADAAAAAAAVAAgAAAADAAAAAAAWAAgAAAADAAAAAAD9/wkAAAADAAAAAAD+/wkAAAADAAAAAAD//wkAAAADAAAAAAAAAAkAAAAAAAAAAAABAAkAAAAAAAAAAAACAAkAAAACAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAAAAAAAAAFAAkAAAACAAAAAAAGAAkAAAACAAAAAAAHAAkAAAACAAAAAAAIAAkAAAAAAAAAAAAJAAkAAAACAAAAAAAKAAkAAAACAAAAAAALAAkAAAAAAAAAAAAMAAkAAAABAAAAAAANAAkAAAACAAAAAAAOAAkAAAABAAAAAAAPAAkAAAAAAAAAAAAQAAkAAAAAAAAAAAARAAkAAAAAAAAAAAASAAkAAAAAAAAAAAATAAkAAAAAAAAAAAAUAAkAAAADAAAAAAAVAAkAAAADAAAAAAAWAAkAAAADAAAAAAD9/woAAAADAAAAAAD+/woAAAADAAAAAAD//woAAAADAAAAAAAAAAoAAAAAAAAAAAABAAoAAAAAAAAAAAACAAoAAAACAAAAAAADAAoAAAAAAAAAAAAEAAoAAAACAAAAAAAFAAoAAAABAAAAAAAGAAoAAAACAAAAAAAHAAoAAAACAAAAAAAIAAoAAAACAAAAAAAJAAoAAAAAAAAAAAAKAAoAAAAAAAAAAAALAAoAAAABAAAAAAAMAAoAAAAAAAAAAAANAAoAAAAAAAAAAAAOAAoAAAABAAAAAAAPAAoAAAAAAAAAAAAQAAoAAAAAAAAAAAARAAoAAAACAAAAAAASAAoAAAABAAAAAAATAAoAAAAAAAAAAAAUAAoAAAADAAAAAAAVAAoAAAADAAAAAAAWAAoAAAADAAAAAAD9/wsAAAADAAAAAAD+/wsAAAADAAAAAAD//wsAAAADAAAAAAAAAAsAAAAAAAAAAAABAAsAAAACAAAAAAACAAsAAAAAAAAAAAADAAsAAAABAAAAAAAEAAsAAAAAAAAAAAAFAAsAAAAAAAAAAAAGAAsAAAAAAAAAAAAHAAsAAAACAAAAAAAIAAsAAAAAAAAAAAAJAAsAAAABAAAAAAAKAAsAAAACAAAAAAALAAsAAAACAAAAAAAMAAsAAAACAAAAAAANAAsAAAAAAAAAAAAOAAsAAAABAAAAAAAPAAsAAAACAAAAAAAQAAsAAAAAAAAAAAARAAsAAAAAAAAAAAASAAsAAAAAAAAAAAATAAsAAAAAAAAAAAAUAAsAAAADAAAAAAAVAAsAAAADAAAAAAAWAAsAAAADAAAAAAD9/wwAAAADAAAAAAD+/wwAAAADAAAAAAD//wwAAAADAAAAAAAAAAwAAAADAAAAAAABAAwAAAADAAAAAAACAAwAAAADAAAAAAADAAwAAAADAAAAAAAEAAwAAAADAAAAAAAFAAwAAAADAAAAAAAGAAwAAAADAAAAAAAHAAwAAAADAAAAAAAIAAwAAAADAAAAAAAJAAwAAAADAAAAAAAKAAwAAAADAAAAAAALAAwAAAADAAAAAAAMAAwAAAADAAAAAAANAAwAAAADAAAAAAAOAAwAAAADAAAAAAAPAAwAAAADAAAAAAAQAAwAAAADAAAAAAARAAwAAAADAAAAAAASAAwAAAADAAAAAAATAAwAAAADAAAAAAAUAAwAAAADAAAAAAAVAAwAAAADAAAAAAAWAAwAAAADAAAAAAD9/w0AAAADAAAAAAD+/w0AAAADAAAAAAD//w0AAAADAAAAAAAAAA0AAAADAAAAAAABAA0AAAADAAAAAAACAA0AAAADAAAAAAADAA0AAAADAAAAAAAEAA0AAAADAAAAAAAFAA0AAAADAAAAAAAGAA0AAAADAAAAAAAHAA0AAAADAAAAAAAIAA0AAAADAAAAAAAJAA0AAAADAAAAAAAKAA0AAAADAAAAAAALAA0AAAADAAAAAAAMAA0AAAADAAAAAAANAA0AAAADAAAAAAAOAA0AAAADAAAAAAAPAA0AAAADAAAAAAAQAA0AAAADAAAAAAARAA0AAAADAAAAAAASAA0AAAADAAAAAAATAA0AAAADAAAAAAAUAA0AAAADAAAAAAAVAA0AAAADAAAAAAAWAA0AAAADAAAAAAD9/w4AAAADAAAAAAD+/w4AAAADAAAAAAD//w4AAAADAAAAAAAAAA4AAAADAAAAAAABAA4AAAADAAAAAAACAA4AAAADAAAAAAADAA4AAAADAAAAAAAEAA4AAAADAAAAAAAFAA4AAAADAAAAAAAGAA4AAAADAAAAAAAHAA4AAAADAAAAAAAIAA4AAAADAAAAAAAJAA4AAAADAAAAAAAKAA4AAAADAAAAAAALAA4AAAADAAAAAAAMAA4AAAADAAAAAAANAA4AAAADAAAAAAAOAA4AAAADAAAAAAAPAA4AAAADAAAAAAAQAA4AAAADAAAAAAARAA4AAAADAAAAAAASAA4AAAADAAAAAAATAA4AAAADAAAAAAAUAA4AAAADAAAAAAAVAA4AAAADAAAAAAAWAA4AAAADAAAAAAA=")
+tile_set = SubResource("TileSet_dctbr")
+
+[node name="Pierre" type="Sprite2D" parent="." unique_id=1632908412]
+position = Vector2(443, 486)
+texture = ExtResource("2_pr8wn")
+
+[node name="Siege" type="StaticBody2D" parent="." unique_id=1173191161]
+
+[node name="Sprite2D" type="Sprite2D" parent="Siege" unique_id=924421294]
+position = Vector2(782, 410.01642)
+scale = Vector2(4.5473685, 4.360656)
+texture = ExtResource("3_s8nf7")
+offset = Vector2(0, -25)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Siege" unique_id=2026637752]
+position = Vector2(785.5, 390)
+shape = SubResource("RectangleShape2D_dctbr")
+
+[node name="decors" type="Node2D" parent="." unique_id=1071477686]
+y_sort_enabled = true
+
+[node name="nurserie" type="Node2D" parent="decors" unique_id=1959167398]
+y_sort_enabled = true
+
+[node name="parasites" type="Node2D" parent="decors" unique_id=1302102035]
+y_sort_enabled = true
+
+[node name="nourriture" type="Node2D" parent="decors" unique_id=1940099285]
+y_sort_enabled = true
+
+[node name="pierres" type="Node2D" parent="decors" unique_id=1777652994]
+y_sort_enabled = true
+
+[node name="SiegeReine" parent="decors" unique_id=1099975904 instance=ExtResource("14_siege_")]
+position = Vector2(640, 250)
+
+[node name="ParasitesRideau" parent="decors/parasites" unique_id=1418466550 instance=ExtResource("11_parasi")]
+position = Vector2(1060, 140)
+
+[node name="ParasitesMoyen" parent="decors/parasites" unique_id=1802904873 instance=ExtResource("10_parasi")]
+position = Vector2(880, 180)
+
+[node name="ParasitesMoyen2" parent="decors/parasites" unique_id=499804946 instance=ExtResource("10_parasi")]
+position = Vector2(1200, 260)
+
+[node name="ParasitesMoyen3" parent="decors/parasites" unique_id=302128585 instance=ExtResource("10_parasi")]
+position = Vector2(960, 330)
+
+[node name="SporesOrange" parent="decors/parasites" unique_id=1059051491 instance=ExtResource("15_spores")]
+position = Vector2(1090, 250)
+
+[node name="SporesOrange2" parent="decors/parasites" unique_id=751549248 instance=ExtResource("15_spores")]
+position = Vector2(900, 390)
+
+[node name="SporesOrange3" parent="decors/parasites" unique_id=404502734 instance=ExtResource("15_spores")]
+position = Vector2(1180, 380)
+
+[node name="ChampignonsAmbre" parent="decors/parasites" unique_id=294713490 instance=ExtResource("2_champi")]
+position = Vector2(1210, 120)
+
+[node name="ChampignonsAmbre2" parent="decors/parasites" unique_id=1256835503 instance=ExtResource("2_champi")]
+position = Vector2(1040, 380)
+
+[node name="OeufsInfectes" parent="decors/parasites" unique_id=1838698399 instance=ExtResource("8_oeufs_")]
+position = Vector2(840, 280)
+
+[node name="OeufsInfectes2" parent="decors/parasites" unique_id=1589147795 instance=ExtResource("8_oeufs_")]
+position = Vector2(1120, 320)
+
+[node name="Pierre" parent="decors/pierres" unique_id=438215987 instance=ExtResource("12_pierre")]
+position = Vector2(900, 560)
+
+[node name="Pierre2" parent="decors/pierres" unique_id=1438158163 instance=ExtResource("12_pierre")]
+position = Vector2(1010, 620)
+
+[node name="Pierre3" parent="decors/pierres" unique_id=132213826 instance=ExtResource("12_pierre")]
+position = Vector2(1150, 540)
+
+[node name="Pierre4" parent="decors/pierres" unique_id=1886065640 instance=ExtResource("12_pierre")]
+position = Vector2(1210, 690)
+
+[node name="Pierre5" parent="decors/pierres" unique_id=1234690139 instance=ExtResource("12_pierre")]
+position = Vector2(960, 720)
+
+[node name="Pierre6" parent="decors/pierres" unique_id=235645637 instance=ExtResource("12_pierre")]
+position = Vector2(1090, 700)
+
+[node name="PilierRacines" parent="decors/pierres" unique_id=227885033 instance=ExtResource("13_pilier")]
+position = Vector2(470, 450)
+
+[node name="PilierRacines2" parent="decors/pierres" unique_id=176563762 instance=ExtResource("13_pilier")]
+position = Vector2(810, 450)
+
+[node name="Pierre7" parent="decors/pierres" unique_id=508469125 instance=ExtResource("12_pierre")]
+position = Vector2(560, 600)
+
+[node name="Pierre8" parent="decors/pierres" unique_id=1988851399 instance=ExtResource("12_pierre")]
+position = Vector2(740, 600)
+
+[node name="OeufsTas1" parent="decors/nurserie" unique_id=323572310 instance=ExtResource("9_oeufs_")]
+position = Vector2(329, 85)
+scale = Vector2(1.21, 1.21)
+
+[node name="Larves1" parent="decors/nurserie" unique_id=637808515 instance=ExtResource("5_larves")]
+position = Vector2(102, 92)
+scale = Vector2(-1.26, 1.26)
+
+[node name="Cocons1" parent="decors/nurserie" unique_id=1583614558 instance=ExtResource("3_cocons")]
+position = Vector2(174, 108)
+scale = Vector2(1.39, 1.39)
+
+[node name="OeufsTas2" parent="decors/nurserie" unique_id=1226527020 instance=ExtResource("9_oeufs_")]
+position = Vector2(244, 132)
+scale = Vector2(1.24, 1.24)
+
+[node name="Larves2" parent="decors/nurserie" unique_id=570439107 instance=ExtResource("5_larves")]
+position = Vector2(299, 134)
+scale = Vector2(-1.4, 1.4)
+
+[node name="Larves3" parent="decors/nurserie" unique_id=856500375 instance=ExtResource("5_larves")]
+position = Vector2(406, 142)
+scale = Vector2(-1.25, 1.25)
+
+[node name="OeufsTas3" parent="decors/nurserie" unique_id=1459365758 instance=ExtResource("9_oeufs_")]
+position = Vector2(365, 148)
+scale = Vector2(1.52, 1.52)
+
+[node name="OeufsTas4" parent="decors/nurserie" unique_id=473864382 instance=ExtResource("9_oeufs_")]
+position = Vector2(77, 168)
+scale = Vector2(1.54, 1.54)
+
+[node name="Cocons2" parent="decors/nurserie" unique_id=891335782 instance=ExtResource("3_cocons")]
+position = Vector2(211, 178)
+scale = Vector2(1.11, 1.11)
+
+[node name="OeufsTas5" parent="decors/nurserie" unique_id=447914751 instance=ExtResource("9_oeufs_")]
+position = Vector2(341, 180)
+scale = Vector2(1.45, 1.45)
+
+[node name="Larves4" parent="decors/nurserie" unique_id=140428016 instance=ExtResource("5_larves")]
+position = Vector2(146, 184)
+scale = Vector2(-1.7, 1.7)
+
+[node name="Cocons3" parent="decors/nurserie" unique_id=1559169020 instance=ExtResource("3_cocons")]
+position = Vector2(273, 200)
+scale = Vector2(1.73, 1.73)
+
+[node name="OeufsTas6" parent="decors/nurserie" unique_id=1562272284 instance=ExtResource("9_oeufs_")]
+position = Vector2(358, 219)
+scale = Vector2(1.14, 1.14)
+
+[node name="Larves5" parent="decors/nurserie" unique_id=1245156547 instance=ExtResource("5_larves")]
+position = Vector2(208, 228)
+scale = Vector2(1.64, 1.64)
+
+[node name="Larves6" parent="decors/nurserie" unique_id=766645278 instance=ExtResource("5_larves")]
+position = Vector2(388, 242)
+scale = Vector2(-1.52, 1.52)
+
+[node name="Larves7" parent="decors/nurserie" unique_id=1596303215 instance=ExtResource("5_larves")]
+position = Vector2(66, 252)
+scale = Vector2(1.37, 1.37)
+
+[node name="Larves8" parent="decors/nurserie" unique_id=855739002 instance=ExtResource("5_larves")]
+position = Vector2(300, 255)
+scale = Vector2(-1.66, 1.66)
+
+[node name="OeufsTas7" parent="decors/nurserie" unique_id=669438330 instance=ExtResource("9_oeufs_")]
+position = Vector2(248, 256)
+scale = Vector2(1.22, 1.22)
+
+[node name="Larves9" parent="decors/nurserie" unique_id=1489121046 instance=ExtResource("5_larves")]
+position = Vector2(164, 257)
+scale = Vector2(1.53, 1.53)
+
+[node name="OeufsTas8" parent="decors/nurserie" unique_id=491551301 instance=ExtResource("9_oeufs_")]
+position = Vector2(335, 273)
+scale = Vector2(1.62, 1.62)
+
+[node name="OeufsTas9" parent="decors/nurserie" unique_id=1251538023 instance=ExtResource("9_oeufs_")]
+position = Vector2(102, 285)
+scale = Vector2(1.75, 1.75)
+
+[node name="OeufsTas10" parent="decors/nurserie" unique_id=985940770 instance=ExtResource("9_oeufs_")]
+position = Vector2(228, 292)
+scale = Vector2(1.45, 1.45)
+
+[node name="Cocons4" parent="decors/nurserie" unique_id=1205227745 instance=ExtResource("3_cocons")]
+position = Vector2(429, 293)
+scale = Vector2(1.24, 1.24)
+
+[node name="Larves10" parent="decors/nurserie" unique_id=1689055992 instance=ExtResource("5_larves")]
+position = Vector2(379, 298)
+scale = Vector2(1.49, 1.49)
+
+[node name="Cocons5" parent="decors/nurserie" unique_id=878160148 instance=ExtResource("3_cocons")]
+position = Vector2(168, 304)
+scale = Vector2(1.64, 1.64)
+
+[node name="OeufsTas11" parent="decors/nurserie" unique_id=615118847 instance=ExtResource("9_oeufs_")]
+position = Vector2(257, 321)
+scale = Vector2(1.74, 1.74)
+
+[node name="Cocons6" parent="decors/nurserie" unique_id=482823130 instance=ExtResource("3_cocons")]
+position = Vector2(301, 330)
+scale = Vector2(1.38, 1.38)
+
+[node name="OeufsTas12" parent="decors/nurserie" unique_id=1542825594 instance=ExtResource("9_oeufs_")]
+position = Vector2(352, 338)
+scale = Vector2(1.35, 1.35)
+
+[node name="Cocons7" parent="decors/nurserie" unique_id=877860305 instance=ExtResource("3_cocons")]
+position = Vector2(227, 345)
+scale = Vector2(1.67, 1.67)
+
+[node name="OeufsTas13" parent="decors/nurserie" unique_id=157979527 instance=ExtResource("9_oeufs_")]
+position = Vector2(180, 352)
+scale = Vector2(1.5, 1.5)
+
+[node name="Larves11" parent="decors/nurserie" unique_id=1721720181 instance=ExtResource("5_larves")]
+position = Vector2(111, 358)
+scale = Vector2(1.74, 1.74)
+
+[node name="Larves12" parent="decors/nurserie" unique_id=552837624 instance=ExtResource("5_larves")]
+position = Vector2(341, 381)
+scale = Vector2(1.12, 1.12)
+
+[node name="Cocons8" parent="decors/nurserie" unique_id=556718518 instance=ExtResource("3_cocons")]
+position = Vector2(388, 382)
+scale = Vector2(1.62, 1.62)
+
+[node name="Larves13" parent="decors/nurserie" unique_id=1203668377 instance=ExtResource("5_larves")]
+position = Vector2(276, 385)
+scale = Vector2(1.75, 1.75)
+
+[node name="GrainesTas1" parent="decors/nourriture" unique_id=736402816 instance=ExtResource("4_graine")]
+position = Vector2(183, 475)
+scale = Vector2(1.66, 1.66)
+
+[node name="Miellat1" parent="decors/nourriture" unique_id=624176253 instance=ExtResource("6_miella")]
+position = Vector2(311, 485)
+scale = Vector2(1.62, 1.62)
+
+[node name="Nourriture1" parent="decors/nourriture" unique_id=588934419 instance=ExtResource("7_nourri")]
+position = Vector2(138, 492)
+scale = Vector2(1.31, 1.31)
+
+[node name="Miellat2" parent="decors/nourriture" unique_id=1977927653 instance=ExtResource("6_miella")]
+position = Vector2(433, 509)
+scale = Vector2(-1.31, 1.31)
+
+[node name="GrainesTas2" parent="decors/nourriture" unique_id=279862740 instance=ExtResource("4_graine")]
+position = Vector2(198, 513)
+scale = Vector2(1.23, 1.23)
+
+[node name="Nourriture2" parent="decors/nourriture" unique_id=1096650437 instance=ExtResource("7_nourri")]
+position = Vector2(313, 526)
+scale = Vector2(1.53, 1.53)
+
+[node name="Miellat3" parent="decors/nourriture" unique_id=1784695910 instance=ExtResource("6_miella")]
+position = Vector2(352, 529)
+scale = Vector2(1.42, 1.42)
+
+[node name="GrainesTas3" parent="decors/nourriture" unique_id=1644749119 instance=ExtResource("4_graine")]
+position = Vector2(245, 544)
+scale = Vector2(1.23, 1.23)
+
+[node name="Nourriture3" parent="decors/nourriture" unique_id=207781480 instance=ExtResource("7_nourri")]
+position = Vector2(146, 546)
+scale = Vector2(1.53, 1.53)
+
+[node name="Miellat4" parent="decors/nourriture" unique_id=281969271 instance=ExtResource("6_miella")]
+position = Vector2(415, 551)
+scale = Vector2(1.72, 1.72)
+
+[node name="Nourriture4" parent="decors/nourriture" unique_id=1292866495 instance=ExtResource("7_nourri")]
+position = Vector2(287, 555)
+scale = Vector2(1.73, 1.73)
+
+[node name="Nourriture5" parent="decors/nourriture" unique_id=458389461 instance=ExtResource("7_nourri")]
+position = Vector2(100, 584)
+scale = Vector2(1.44, 1.44)
+
+[node name="Miellat5" parent="decors/nourriture" unique_id=1423499018 instance=ExtResource("6_miella")]
+position = Vector2(234, 592)
+scale = Vector2(1.67, 1.67)
+
+[node name="Miellat6" parent="decors/nourriture" unique_id=166890569 instance=ExtResource("6_miella")]
+position = Vector2(183, 606)
+scale = Vector2(1.66, 1.66)
+
+[node name="Nourriture6" parent="decors/nourriture" unique_id=1218881805 instance=ExtResource("7_nourri")]
+position = Vector2(343, 616)
+scale = Vector2(1.79, 1.79)
+
+[node name="GrainesTas4" parent="decors/nourriture" unique_id=1464637860 instance=ExtResource("4_graine")]
+position = Vector2(389, 622)
+scale = Vector2(1.2, 1.2)
+
+[node name="GrainesTas5" parent="decors/nourriture" unique_id=234562508 instance=ExtResource("4_graine")]
+position = Vector2(267, 623)
+scale = Vector2(1.1, 1.1)
+
+[node name="Miellat7" parent="decors/nourriture" unique_id=1046364071 instance=ExtResource("6_miella")]
+position = Vector2(84, 654)
+scale = Vector2(1.71, 1.71)
+
+[node name="Nourriture7" parent="decors/nourriture" unique_id=975031238 instance=ExtResource("7_nourri")]
+position = Vector2(227, 660)
+scale = Vector2(1.16, 1.16)
+
+[node name="Nourriture8" parent="decors/nourriture" unique_id=1401741423 instance=ExtResource("7_nourri")]
+position = Vector2(435, 664)
+scale = Vector2(1.35, 1.35)
+
+[node name="GrainesTas6" parent="decors/nourriture" unique_id=1792051299 instance=ExtResource("4_graine")]
+position = Vector2(278, 666)
+scale = Vector2(1.7, 1.7)
+
+[node name="GrainesTas7" parent="decors/nourriture" unique_id=1710094144 instance=ExtResource("4_graine")]
+position = Vector2(321, 668)
+scale = Vector2(1.41, 1.41)
+
+[node name="Nourriture9" parent="decors/nourriture" unique_id=1314860700 instance=ExtResource("7_nourri")]
+position = Vector2(380, 684)
+scale = Vector2(1.29, 1.29)
+
+[node name="GrainesTas8" parent="decors/nourriture" unique_id=1739959641 instance=ExtResource("4_graine")]
+position = Vector2(181, 691)
+scale = Vector2(1.31, 1.31)
+
+[node name="Miellat8" parent="decors/nourriture" unique_id=405439295 instance=ExtResource("6_miella")]
+position = Vector2(252, 703)
+scale = Vector2(-1.78, 1.78)
+
+[node name="Nourriture10" parent="decors/nourriture" unique_id=982733473 instance=ExtResource("7_nourri")]
+position = Vector2(334, 719)
+scale = Vector2(1.21, 1.21)
+
+[node name="GrainesTas9" parent="decors/nourriture" unique_id=1298901233 instance=ExtResource("4_graine")]
+position = Vector2(158, 735)
+scale = Vector2(1.56, 1.56)
+
+[node name="Nourriture11" parent="decors/nourriture" unique_id=856883721 instance=ExtResource("7_nourri")]
+position = Vector2(428, 741)
+scale = Vector2(1.28, 1.28)
+
+[node name="GrainesTas10" parent="decors/nourriture" unique_id=1699237231 instance=ExtResource("4_graine")]
+position = Vector2(105, 744)
+scale = Vector2(1.37, 1.37)
+
+[node name="Nourriture12" parent="decors/nourriture" unique_id=1245131498 instance=ExtResource("7_nourri")]
+position = Vector2(268, 746)
+scale = Vector2(1.18, 1.18)

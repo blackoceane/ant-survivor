@@ -447,7 +447,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dctbr"]
-size = Vector2(182, 229)
+size = Vector2(30, 28)
 
 [node name="Reine" type="CharacterBody2D" unique_id=1715548069 groups=["fourmis"]]
 modulate = Color(0.77254903, 0.60784316, 1, 1)
@@ -463,7 +463,7 @@ animation = &"idle"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1493527039]
-position = Vector2(0, 14.5)
+position = Vector2(0, 8)
 shape = SubResource("RectangleShape2D_dctbr")
 
 [node name="StateMachine" type="Node" parent="." unique_id=1846689150 node_paths=PackedStringArray("initial_state")]

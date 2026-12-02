@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bxdc0midrwi2b"]
+
+[node name="Dialogue" type="CanvasLayer" unique_id=1484841588]
+
+[node name="Parchemin" type="NinePatchRect" parent="." unique_id=1674830647]
+offset_right = 40.0
+offset_bottom = 40.0

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://k8bn8xj9b8tfq"]
+
+[ext_resource type="Texture2D" uid="uid://cxj7nawy5n2l0" path="res://assets/images/reine/spores_orange.png" id="1_tex"]
+
+[node name="SporesOrange" type="Node2D" unique_id=1213248780]
+scale = Vector2(1.5, 1.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=887481803]
+texture = ExtResource("1_tex")
+offset = Vector2(0, -20.0)

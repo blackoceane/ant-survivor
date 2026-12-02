@@ -1,0 +1,151 @@
+[gd_scene format=3 uid="uid://hbrpoig9f2cbf"]
+
+[ext_resource type="Script" uid="uid://no7bm91o3rak2" path="res://interface/fins/fin_1_guerie.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://personnages/reine_guerie/reine_guerie.tscn" id="2_reine"]
+[ext_resource type="Texture2D" uid="uid://cewwiq3aqmwfg" path="res://assets/images/projectiles.png" id="3_proj"]
+[ext_resource type="AudioStream" uid="uid://bnl8chnq40b5r" path="res://assets/Sons/rescopicsound-elemental-magic-spell-impact-outgoing-228342.mp3" id="4_son"]
+[ext_resource type="AudioStream" uid="uid://ccx5qlyoao5rl" path="res://assets/Sons/jardin.mp3" id="5_musique"]
+[ext_resource type="FontFile" uid="uid://dfn10b7rfyy70" path="res://assets/font/LuckiestGuy-Regular.ttf" id="f_font"]
+
+[sub_resource type="AtlasTexture" id="At_nuage"]
+atlas = ExtResource("3_proj")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="Gradient" id="Gradient_fumee"]
+offsets = PackedFloat32Array(0, 0.25, 0.75, 1)
+colors = PackedColorArray(0.5, 1, 0.35, 0, 0.5, 1, 0.35, 0.85, 0.35, 0.8, 0.25, 0.6, 0.3, 0.6, 0.2, 0)
+
+[sub_resource type="Curve" id="Curve_taille"]
+_data = [Vector2(0, 0.4), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_brille"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.6, 1, 0.6, 0, 0.8, 1, 0.7, 1, 0.6, 1, 0.6, 0)
+
+[node name="Fin1Guerie" type="Node2D" unique_id=830682427]
+script = ExtResource("1_script")
+
+[node name="Fond" type="ColorRect" parent="." unique_id=696724164]
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.16, 0.1, 0.06, 1)
+
+[node name="Sol" type="ColorRect" parent="." unique_id=433889688]
+offset_top = 250.0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.42, 0.25, 0.12, 1)
+
+[node name="Brillance" type="CPUParticles2D" parent="." unique_id=562382781]
+position = Vector2(320, 230)
+amount = 30
+lifetime = 2.0
+emission_shape = 3
+emission_rect_extents = Vector2(70, 60)
+direction = Vector2(0, -1)
+spread = 20.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 30.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color_ramp = SubResource("Gradient_brille")
+
+[node name="Reine" parent="." unique_id=1739591159 instance=ExtResource("2_reine")]
+position = Vector2(320, 185)
+scale = Vector2(2.5, 2.5)
+
+[node name="Fumee" type="CPUParticles2D" parent="." unique_id=822831292]
+position = Vector2(-30, 230)
+emitting = false
+amount = 90
+lifetime = 5.0
+texture = SubResource("At_nuage")
+emission_shape = 3
+emission_rect_extents = Vector2(20, 130)
+direction = Vector2(1, -0.15)
+spread = 25.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 90.0
+initial_velocity_max = 160.0
+angular_velocity_min = -40.0
+angular_velocity_max = 40.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+scale_amount_curve = SubResource("Curve_taille")
+color_ramp = SubResource("Gradient_fumee")
+
+[node name="Teinte" type="ColorRect" parent="." unique_id=319494902]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.3, 0.9, 0.2, 0)
+
+[node name="Textes" type="CanvasLayer" parent="." unique_id=299170184]
+
+[node name="Titre" type="Label" parent="Textes" unique_id=915887678]
+modulate = Color(1, 1, 1, 0)
+offset_left = 20.0
+offset_top = 12.0
+offset_right = 620.0
+offset_bottom = 72.0
+pivot_offset = Vector2(300, 30)
+theme_override_colors/font_color = Color(0.55, 1, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0.23137255, 0.13725491, 0.078431375, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("f_font")
+theme_override_font_sizes/font_size = 38
+text = "LA REINE EST GUÉRIE !"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Recit" type="Label" parent="Textes" unique_id=307696843]
+modulate = Color(1, 1, 1, 0)
+offset_left = 20.0
+offset_top = 280.0
+offset_right = 620.0
+offset_bottom = 350.0
+pivot_offset = Vector2(300, 35)
+theme_override_colors/font_color = Color(1, 0.95, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0.23137255, 0.13725491, 0.078431375, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("f_font")
+theme_override_font_sizes/font_size = 20
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Grand" type="Label" parent="Textes" unique_id=870902343]
+modulate = Color(1, 1, 1, 0)
+offset_left = 20.0
+offset_top = 110.0
+offset_right = 620.0
+offset_bottom = 200.0
+pivot_offset = Vector2(300, 45)
+theme_override_colors/font_color = Color(0.55, 1, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0.23137255, 0.13725491, 0.078431375, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("f_font")
+theme_override_font_sizes/font_size = 52
+text = "LE PESTICIDE !"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Noir" type="ColorRect" parent="Textes" unique_id=1919980297]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="SonGuerison" type="AudioStreamPlayer" parent="." unique_id=838639288]
+stream = ExtResource("4_son")
+bus = &"Effets"
+
+[node name="Musique" type="AudioStreamPlayer" parent="." unique_id=1396491777]
+stream = ExtResource("5_musique")
+volume_db = -6.0
+bus = &"Musique"
