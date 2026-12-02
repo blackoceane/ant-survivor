@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dxt17smhtat5b"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3dxgl"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="Reine" type="CharacterBody2D" unique_id=1715548069 groups=["Fourmis"]]
+motion_mode = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=112889618]
+sprite_frames = SubResource("SpriteFrames_3dxgl")
+animation = &"idle"

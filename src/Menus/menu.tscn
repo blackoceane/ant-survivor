@@ -58,6 +58,10 @@ horizontal_alignment = 1
 layout_mode = 2
 text = "JOUER"
 
+[node name="ContinuerButton" type="Button" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "CONTINUER"
+
 [node name="OptionsButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=78054168]
 layout_mode = 2
 text = "OPTIONS"
@@ -78,3 +82,4 @@ bus = &"Effets"
 [connection signal="pressed" from="CenterContainer/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/OptionsButton" to="." method="_on_options_button_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/ContinuerButton" to="." method="_on_continuer_button_pressed"]

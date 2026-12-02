@@ -1,5 +1,6 @@
 extends Control
 const SCENE_INSTRUCTIONS = preload("res://Menus/instructions.tscn")
+const SCENE_CLASSEMENT = preload("res://Menus/classement.tscn")
 
 # À l'ouverture des Options, on remet les curseurs et la case MUET
 # comme le vrai son, qui est rangé dans l'AudioServer (lui n'est jamais détruit).
@@ -9,6 +10,10 @@ func _ready() -> void:
 	$CenterContainer/VBoxContainer/LigneEffets/SliderEffets.set_value_no_signal(volume_du_bus("Effets"))
 	$CenterContainer/VBoxContainer/MuetCheck.set_pressed_no_signal(AudioServer.is_bus_mute(0))
 	$CenterContainer/VBoxContainer/LigneMusique/SliderMusique.grab_focus()   # au clavier : le curseur de la musique est choisi
+	# Ouvertes depuis la PAUSE, la musique du niveau est figée : les Options ont alors leur propre musique,
+	# pour qu'on entende tout de suite l'effet des curseurs. Depuis le menu principal, sa musique joue déjà.
+	if get_tree().paused:
+		$MusiqueOptions.play()
 
 
 
@@ -53,3 +58,17 @@ func _on_instructions_button_pressed() -> void:
 func _on_instructions_fermees() -> void:
 	$CenterContainer.visible = true
 	$CenterContainer/VBoxContainer/InstructionsButton.grab_focus()   # on revient sur le bouton INSTRUCTIONS
+
+
+# LEADERBOARD : on pose l'écran du classement par-dessus les Options (comme les Instructions).
+func _on_leaderboard_pressed() -> void:
+	var classement = SCENE_CLASSEMENT.instantiate()
+	add_child(classement)
+	$CenterContainer.visible = false
+	$SonClic.play()
+	classement.tree_exited.connect(_on_classement_ferme)
+
+
+func _on_classement_ferme() -> void:
+	$CenterContainer.visible = true
+	$CenterContainer/VBoxContainer/Leaderboard.grab_focus()

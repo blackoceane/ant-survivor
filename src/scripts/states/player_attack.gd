@@ -40,6 +40,5 @@ func exit():
 # Appelée par Godot quand l'animation est finie
 # (AnimatedSprite2D : pas de paramètre anim_name, contrairement à AnimationPlayer)
 func _on_attack_finished() -> void:
-	print("Tir !")
 	player.shoot()  
 	Transitioned.emit(self, "Idle")
