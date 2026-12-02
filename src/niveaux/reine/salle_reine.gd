@@ -9,11 +9,11 @@ var fini : bool = false   # pour finir une fois
 func _ready() -> void:
 	temps_restant = duree_infection
 	$HUD/MarginContainer/VBoxContainer/LabelMission.text = "MISSION : SOIGNE LA REINE !"
-	$Infection/Message.text = "APPUIE SUR E POUR SOIGNER LA REINE !"
+	$Infection/Message.text = "APPUIE SUR B POUR SOIGNER LA REINE !"
 	await get_tree().create_timer(2.0).timeout # attendre 2 secondes puis faire disparaitre le titre doucement
 	await Dialogue.dire([
 		["ABDOUL", "C'est elle... la reine. La maladie l'a prise, elle aussi."],
-		["ABDOUL", "Je dois l'assommer avec mes graines, puis la soigner avec la touche E !"],
+		["ABDOUL", "Je dois l'assommer avec mes graines, puis la soigner avec le bouton B !"],
 	])
 	create_tween().tween_property( $Titre/Label , "modulate:a" , 0.0 , 1.0 ) # le titre devient transparent en 1 seconde
 
