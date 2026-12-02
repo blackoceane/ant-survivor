@@ -2,6 +2,7 @@ extends GenericCharacter
 class_name Player
 
 signal vie_changee(vie: int)   # prévient le HUD quand la vie change
+@warning_ignore("unused_signal")   # émis par un autre script (un état), pas par celui-ci
 signal mort
 @export var bullet_scene : PackedScene
 var shoot_interval : float = 1.0 / 3.0  # 3 graines par seconde au maximum

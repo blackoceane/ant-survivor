@@ -1,6 +1,7 @@
 extends GenericCharacter
 class_name FourmiAmi
 # un signal annonce un événement, et la méthode qui y est connectée réagit.
+@warning_ignore("unused_signal")   # émis par un autre script (un état), pas par celui-ci
 signal secourue   # prévient le HUD quand la fourmi commence à suivre l'enfant
 
 @export var player : Player

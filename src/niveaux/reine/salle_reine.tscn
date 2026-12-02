@@ -94,7 +94,8 @@ bg_color = Color(0.54901963, 0.2, 0.7019608, 1)
 [node name="salle_reine" type="Node2D" unique_id=525065507]
 y_sort_enabled = true
 script = ExtResource("30_salle")
-duree_infection = 75.0
+duree_infection = 100.0
+distance_soin = 230.0
 
 [node name="Sol" type="TileMapLayer" parent="." unique_id=1994861265]
 z_index = -1
@@ -255,9 +256,8 @@ y_sort_enabled = true
 [node name="Reine" parent="Enemies" unique_id=1715548069 instance=ExtResource("21_wm6id")]
 texture_filter = 1
 position = Vector2(896, 627)
-delai_tir = 1.2
-vitesse = 40.0
-graines_max = 25
+delai_tir = 2.0
+vitesse = 25.0
 
 [node name="Titre" type="CanvasLayer" parent="." unique_id=13909742]
 

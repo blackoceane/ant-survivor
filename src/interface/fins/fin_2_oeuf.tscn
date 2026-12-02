@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://mefm39egnvfg4"]
+[gd_scene format=3 uid="uid://r61c3moyar6t"]
 
 [ext_resource type="PackedScene" path="res://interface/menus/game_over.tscn" id="0_gameover"]
 [ext_resource type="Script" uid="uid://c0c3upo0fotgw" path="res://interface/fins/fin_2_oeuf.gd" id="0_script"]
@@ -7,9 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cp4ue7wgdacj8" path="res://assets/images/personnages/fourmi_ami.png" id="3_ami"]
 [ext_resource type="AudioStream" uid="uid://46dh5rri17tq" path="res://assets/Sons/sonican-curious-background-music-634638.mp3" id="4_musique"]
 [ext_resource type="FontFile" uid="uid://dfn10b7rfyy70" path="res://assets/font/LuckiestGuy-Regular.ttf" id="f_font"]
-[ext_resource type="Theme" uid="uid://6kd3134gk7a8" path="res://interface/theme.tres" id="f_theme"]
 [ext_resource type="Shader" uid="uid://b7w53lu5lttox" path="res://niveaux/reine/fumee_verte.gdshader" id="f_shader"]
-[ext_resource type="AudioStream" uid="uid://bfao6rjiyiyjd" path="res://assets/Sons/kenney_interface-sounds/Audio/select_001.ogg" id="f_clic"]
 
 [sub_resource type="AtlasTexture" id="At_die_0"]
 atlas = ExtResource("2_zombie")
@@ -47,46 +45,6 @@ region = Rect2(448, 320, 64, 64)
 atlas = ExtResource("2_zombie")
 region = Rect2(512, 320, 64, 64)
 
-[sub_resource type="AtlasTexture" id="At_walk_right_0"]
-atlas = ExtResource("3_ami")
-region = Rect2(0, 288, 48, 48)
-
-[sub_resource type="AtlasTexture" id="At_walk_right_1"]
-atlas = ExtResource("3_ami")
-region = Rect2(48, 288, 48, 48)
-
-[sub_resource type="AtlasTexture" id="At_walk_right_2"]
-atlas = ExtResource("3_ami")
-region = Rect2(96, 288, 48, 48)
-
-[sub_resource type="AtlasTexture" id="At_walk_right_3"]
-atlas = ExtResource("3_ami")
-region = Rect2(144, 288, 48, 48)
-
-[sub_resource type="AtlasTexture" id="At_walk_right_4"]
-atlas = ExtResource("3_ami")
-region = Rect2(192, 288, 48, 48)
-
-[sub_resource type="AtlasTexture" id="At_walk_right_5"]
-atlas = ExtResource("3_ami")
-region = Rect2(240, 288, 48, 48)
-
-[sub_resource type="AtlasTexture" id="At_idle_right_0"]
-atlas = ExtResource("3_ami")
-region = Rect2(0, 96, 48, 48)
-
-[sub_resource type="AtlasTexture" id="At_idle_right_1"]
-atlas = ExtResource("3_ami")
-region = Rect2(48, 96, 48, 48)
-
-[sub_resource type="AtlasTexture" id="At_idle_right_2"]
-atlas = ExtResource("3_ami")
-region = Rect2(96, 96, 48, 48)
-
-[sub_resource type="AtlasTexture" id="At_idle_right_3"]
-atlas = ExtResource("3_ami")
-region = Rect2(144, 96, 48, 48)
-
 [sub_resource type="SpriteFrames" id="Frames_reine"]
 animations = [{
 "frames": [{
@@ -117,13 +75,74 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("At_die_8")
 }],
-"loop": false,
+"loop": 0,
 "name": &"die",
 "speed": 8.0
 }]
 
+[sub_resource type="Gradient" id="Gradient_or"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 0.9, 0.4, 0, 1, 0.85, 0.3, 1, 1, 0.7, 0.2, 0)
+
+[sub_resource type="AtlasTexture" id="At_idle_right_0"]
+atlas = ExtResource("3_ami")
+region = Rect2(0, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="At_idle_right_1"]
+atlas = ExtResource("3_ami")
+region = Rect2(48, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="At_idle_right_2"]
+atlas = ExtResource("3_ami")
+region = Rect2(96, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="At_idle_right_3"]
+atlas = ExtResource("3_ami")
+region = Rect2(144, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="At_walk_right_0"]
+atlas = ExtResource("3_ami")
+region = Rect2(0, 288, 48, 48)
+
+[sub_resource type="AtlasTexture" id="At_walk_right_1"]
+atlas = ExtResource("3_ami")
+region = Rect2(48, 288, 48, 48)
+
+[sub_resource type="AtlasTexture" id="At_walk_right_2"]
+atlas = ExtResource("3_ami")
+region = Rect2(96, 288, 48, 48)
+
+[sub_resource type="AtlasTexture" id="At_walk_right_3"]
+atlas = ExtResource("3_ami")
+region = Rect2(144, 288, 48, 48)
+
+[sub_resource type="AtlasTexture" id="At_walk_right_4"]
+atlas = ExtResource("3_ami")
+region = Rect2(192, 288, 48, 48)
+
+[sub_resource type="AtlasTexture" id="At_walk_right_5"]
+atlas = ExtResource("3_ami")
+region = Rect2(240, 288, 48, 48)
+
 [sub_resource type="SpriteFrames" id="Frames_amie"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("At_idle_right_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_idle_right_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_idle_right_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_idle_right_3")
+}],
+"loop": 1,
+"name": &"idle_right",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("At_walk_right_0")
@@ -143,31 +162,10 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("At_walk_right_5")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_right",
 "speed": 10.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("At_idle_right_0")
-}, {
-"duration": 1.0,
-"texture": SubResource("At_idle_right_1")
-}, {
-"duration": 1.0,
-"texture": SubResource("At_idle_right_2")
-}, {
-"duration": 1.0,
-"texture": SubResource("At_idle_right_3")
-}],
-"loop": true,
-"name": &"idle_right",
-"speed": 5.0
 }]
-
-[sub_resource type="Gradient" id="Gradient_or"]
-offsets = PackedFloat32Array(0, 0.4, 1)
-colors = PackedColorArray(1, 0.9, 0.4, 0, 1, 0.85, 0.3, 1, 1, 0.7, 0.2, 0)
 
 [sub_resource type="FastNoiseLite" id="Noise_brume"]
 frequency = 0.008
@@ -175,8 +173,8 @@ frequency = 0.008
 [sub_resource type="NoiseTexture2D" id="NoiseTex_brume"]
 width = 256
 height = 256
-seamless = true
 noise = SubResource("Noise_brume")
+seamless = true
 
 [sub_resource type="ShaderMaterial" id="Mat_brume"]
 shader = ExtResource("f_shader")
@@ -188,15 +186,12 @@ shader_parameter/vitesse = Vector2(0.02, 0.01)
 script = ExtResource("0_script")
 
 [node name="Fond" type="ColorRect" parent="." unique_id=270362293]
-offset_left = 0.0
-offset_top = 0.0
 offset_right = 640.0
 offset_bottom = 360.0
 mouse_filter = 2
 color = Color(0.08, 0.06, 0.07, 1)
 
 [node name="Sol" type="ColorRect" parent="." unique_id=1778405068]
-offset_left = 0.0
 offset_top = 250.0
 offset_right = 640.0
 offset_bottom = 360.0
@@ -269,8 +264,6 @@ vertical_alignment = 1
 autowrap_mode = 3
 
 [node name="Noir" type="ColorRect" parent="Textes" unique_id=1285526950]
-offset_left = 0.0
-offset_top = 0.0
 offset_right = 640.0
 offset_bottom = 360.0
 mouse_filter = 2

@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dwnljgi8useaq" path="res://assets/images/interface/parchemin.png" id="1_w68ti"]
 [ext_resource type="FontFile" uid="uid://dfn10b7rfyy70" path="res://assets/font/LuckiestGuy-Regular.ttf" id="2_police"]
-[ext_resource type="Script" uid="uid://cun4vfq0vup1j" path="res://interface/dialogue/dialogue.gd" id="3_script"]
+[ext_resource type="Script" uid="uid://ogvqnlirlhdbt" path="res://interface/dialogue/dialogue.gd" id="3_script"]
 
 [node name="Dialogue" type="CanvasLayer" unique_id=1484841588]
 layer = 10
