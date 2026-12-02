@@ -60,7 +60,7 @@ func _on_instructions_fermees() -> void:
 	$CenterContainer/VBoxContainer/InstructionsButton.grab_focus()   # on revient sur le bouton INSTRUCTIONS
 
 
-# LEADERBOARD : on pose l'écran du classement par-dessus les Options (comme les Instructions).
+# CLASSEMENT : on pose l'écran du classement par-dessus les Options (comme les Instructions).
 func _on_leaderboard_pressed() -> void:
 	var classement = SCENE_CLASSEMENT.instantiate()
 	add_child(classement)

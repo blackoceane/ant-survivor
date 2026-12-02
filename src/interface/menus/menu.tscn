@@ -51,7 +51,7 @@ theme_override_constants/shadow_offset_y = 4
 theme_override_constants/outline_size = 10
 theme_override_fonts/font = ExtResource("2_asx6s")
 theme_override_font_sizes/font_size = 48
-text = "Abdoul&les fourmis "
+text = "Abdoul & les fourmis"
 horizontal_alignment = 1
 
 [node name="StartButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=612767005]

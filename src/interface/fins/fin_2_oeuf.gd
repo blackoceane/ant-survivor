@@ -38,22 +38,6 @@ func _ready() -> void:
 		["L'AMIE FOURMI", "Oui. Ensemble, on va construire une nouvelle colonie !"],
 		["ABDOUL", "La reine est morte... mais un nouvel espoir est né."],
 	])
-	# 7. L'écran triste
-	$EcranTriste.visible = true                                    # montrer l'écran
-	$EcranTriste/CenterContainer.modulate.a = 0.0                  # le contenu part de transparent
-	create_tween().tween_property($EcranTriste/CenterContainer, "modulate:a", 1.0, 1.0)   # fondu lent (1 s)
-	$EcranTriste/CenterContainer/VBoxContainer/ReessayerButton.grab_focus()               # bouton déjà sélectionné
 
-
-# Bouton RÉESSAYER LE NIVEAU 3 : on retourne dans la salle de la reine.
-func _on_reessayer_button_pressed() -> void:
-	$EcranTriste/Clic.play()
-	await $EcranTriste/Clic.finished
-	get_tree().change_scene_to_file("res://niveaux/reine/salle_reine.tscn")
-
-
-# Bouton MENU PRINCIPAL : on retourne à l'écran d'accueil.
-func _on_menu_button_pressed() -> void:
-	$EcranTriste/Clic.play()
-	await $EcranTriste/Clic.finished
-	get_tree().change_scene_to_file("res://interface/menus/menu.tscn")
+	# 7. Le Game Over
+	$GameOver.afficher()

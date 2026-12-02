@@ -10,8 +10,8 @@ extends Node2D
 @export var taille_max : int = 25       # le creuseur ne sort pas d'un carré de -25 à 25 cases
 @export var chance_obstacle : float = 0.25 # 25 % des cases « dégagées » reçoivent un accessoire
 @export var marge : int = 6             # épaisseur de terre autour de la grotte (comme le sol du jardin, tout l'écran est rempli)
-@export var nb_cracheuses : int = 6      # fourmis qui crachent de l'acide de loin
-@export var nb_pas_cracheuses : int = 8 # fourmis zombies qui mordent
+@export var nb_cracheuses : int = 4      # fourmis qui crachent de l'acide de loin
+@export var nb_pas_cracheuses : int = 6 # fourmis zombies qui mordent
 const SCENE_AMAS = preload("res://objets/amas_graines.tscn")
 const SCENE_PAS_CRACHEUSE = preload("res://personnages/fourmi_zombie/fourmi_enemi.tscn")
 const SCENE_CRACHEUSE = preload("res://personnages/cracheuse/fourmi_enemi_cracheuse.tscn")
@@ -38,6 +38,7 @@ const SCENE_AMIE = preload("res://personnages/fourmi_amie/fourmi_ami.tscn")
 
 var cases_sol : Dictionary = {}   # toutes les cases de sol : cases_sol[Vector2i(x, y)] = true
 var case_entree : Vector2i        # où se trouve l'entrée de la salle de la reine
+var cases_prises : Dictionary = {} # cases déjà utilisées (accessoire, fourmi, amas) : une seule chose par case
 
 
 func _ready() -> void:
@@ -115,6 +116,7 @@ func placer_entree_reine() -> void:
 			plus_loin = case
 	var entree = SCENE_ENTREE_REINE.instantiate()
 	entree.global_position = sol.to_global(sol.map_to_local(plus_loin)) + Vector2(0, 20)
+	cases_prises[plus_loin] = true
 	$Obstacles.add_child(entree)
 	case_entree = plus_loin
 
@@ -126,8 +128,9 @@ func placer_obstacles() -> void:
 	for case in cases_sol:
 		if case.length() > 2 and case != case_entree and est_degagee(case) and randf() < chance_obstacle:
 			var obstacle = OBSTACLES.pick_random().instantiate()
-			obstacle.global_position = sol.to_global(sol.map_to_local(case)) + Vector2(randf_range(-10, 10), randf_range(0, 16))
+			obstacle.global_position = sol.to_global(sol.map_to_local(case)) + Vector2(randf_range(-6, 6), randf_range(0, 8))
 			$Obstacles.add_child(obstacle)
+			cases_prises[case] = true
 
 
 # Vrai si les 8 cases autour sont toutes du sol.
@@ -151,13 +154,27 @@ func cacher_titre() -> void:
 func placer_au_hasard(scene : PackedScene, nombre : int) -> void:
 	var cases : Array = cases_sol.keys()     # la liste de toutes les cases de sol
 	var placees : int = 0                    # combien on en a déjà posé
-	while placees < nombre:
+	var essais : int = 0                     # sécurité : on n'essaie pas à l'infini
+	while placees < nombre and essais < 5000:
+		essais += 1
 		var case : Vector2i = cases.pick_random()   # une case de sol au hasard
-		if Vector2(case).length() > 6:              # au moins 6 cases loin du départ
+		# Loin du départ, entourée de sol (pas collée à un mur) et libre (pas d'accessoire ni d'autre fourmi)
+		if Vector2(case).length() > 6 and est_degagee(case) and not cases_prises.has(case):
 			var f = scene.instantiate()
 			f.global_position = sol.to_global(sol.map_to_local(case))
 			$Enemies.add_child(f)
+			cases_prises[case] = true
 			placees += 1                            # une de plus !
+	# Pas assez de place « dégagée » ? On complète sur n'importe quelle case libre
+	# (important pour les 5 amas : sans eux, on ne pourrait pas finir le niveau).
+	while placees < nombre:
+		var case : Vector2i = cases.pick_random()
+		if Vector2(case).length() > 3 and not cases_prises.has(case):
+			var f = scene.instantiate()
+			f.global_position = sol.to_global(sol.map_to_local(case))
+			$Enemies.add_child(f)
+			cases_prises[case] = true
+			placees += 1
 
 
 # HISTOIRE (moment 3) : l'amie fourmi est à côté de l'enfant, elle explique la mission,

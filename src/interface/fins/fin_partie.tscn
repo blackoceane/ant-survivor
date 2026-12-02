@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://cggdqvreqbfww"]
+
+[ext_resource type="Script" uid="uid://gnexwlwd2ho8d" path="res://interface/fins/fin_partie.gd" id="0_script"]
+[ext_resource type="FontFile" uid="uid://dfn10b7rfyy70" path="res://assets/font/LuckiestGuy-Regular.ttf" id="1_font"]
+[ext_resource type="Theme" uid="uid://6kd3134gk7a8" path="res://interface/theme.tres" id="2_theme"]
+[ext_resource type="AudioStream" uid="uid://bfao6rjiyiyjd" path="res://assets/Sons/kenney_interface-sounds/Audio/select_001.ogg" id="3_clic"]
+[ext_resource type="AudioStream" uid="uid://ccx5qlyoao5rl" path="res://assets/Sons/jardin.mp3" id="4_musique"]
+
+[node name="FinPartie" type="Control" unique_id=1392161868]
+script = ExtResource("0_script")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fond" type="ColorRect" parent="." unique_id=472201219]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.14, 0.06, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1048715844]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=980898405]
+layout_mode = 2
+theme = ExtResource("2_theme")
+
+[node name="Titre" type="Label" parent="CenterContainer/VBoxContainer" unique_id=795098191]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.25, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+theme_override_colors/font_outline_color = Color(0.23137255, 0.13725491, 0.078431375, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 44
+text = "MERCI D'AVOIR JOUÉ !"
+horizontal_alignment = 1
+
+[node name="SousTitre" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1538446438]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 1, 0.5, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+theme_override_colors/font_outline_color = Color(0.23137255, 0.13725491, 0.078431375, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 18
+text = "Ton temps est dans le classement."
+horizontal_alignment = 1
+
+[node name="Espace" type="Control" parent="CenterContainer/VBoxContainer" unique_id=1036067546]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+
+[node name="RejouerButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=399551953]
+layout_mode = 2
+text = "REJOUER DU DÉBUT"
+
+[node name="MenuButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=756061707]
+layout_mode = 2
+text = "MENU PRINCIPAL"
+
+[node name="QuitterButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=451835450]
+layout_mode = 2
+text = "QUITTER"
+
+[node name="Clic" type="AudioStreamPlayer" parent="." unique_id=357416002]
+stream = ExtResource("3_clic")
+bus = &"Effets"
+
+[node name="Musique" type="AudioStreamPlayer" parent="." unique_id=1097368257]
+stream = ExtResource("4_musique")
+volume_db = -6.0
+autoplay = true
+bus = &"Musique"
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/RejouerButton" to="." method="_on_rejouer_button_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/MenuButton" to="." method="_on_menu_button_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/QuitterButton" to="." method="_on_quitter_button_pressed"]

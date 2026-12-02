@@ -40,7 +40,7 @@ func afficher() -> void:
 	$CenterContainer/VBoxContainer/Lettres.text = "".join(morceaux)
 
 
-# Entrée : on enregistre le score puis on retourne directement à l'écran d'accueil (le menu).
+# Entrée : on enregistre le score puis on montre l'écran de fin (rejouer / menu / quitter).
 func valider() -> void:
 	set_process_unhandled_input(false)   # on ne peut valider qu'une fois
 	var nom : String = ""
@@ -49,4 +49,4 @@ func valider() -> void:
 	Classement.ajouter(nom, Classement.temps)
 	$SonClic.play()
 	await $SonClic.finished
-	get_tree().change_scene_to_file("res://interface/menus/menu.tscn")
+	get_tree().change_scene_to_file("res://interface/fins/fin_partie.tscn")

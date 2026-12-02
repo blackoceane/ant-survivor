@@ -1,7 +1,12 @@
 extends CanvasLayer
 
-# Écran GAME OVER : il apparaît quand l'enfant a fini son animation de mort.
+# Écran PERDU ! (Game Over) : il apparaît quand l'enfant a fini son animation de mort.
 # Le signal "mort" de l'enfant est branché sur afficher() dans main.tscn (onglet Signaux).
+
+
+# Vrai dans la fin 2 : RECOMMENCER relance le jeu DU DÉBUT (jardin, chrono à 0)
+# au lieu de recharger la scène actuelle.
+@export var rejouer_du_debut : bool = false
 
 
 # Au début, l'écran est caché.
@@ -19,7 +24,12 @@ func afficher() -> void:
 func _on_recommencer_button_pressed() -> void:
 	$GameOverClic.play()
 	await $GameOverClic.finished
-	Classement.recommencer_niveau()   # chrono remis au début du niveau + niveau rechargé
+	if rejouer_du_debut:
+		get_tree().paused = false
+		Classement.nouvelle_partie()                          # chrono à 0
+		get_tree().change_scene_to_file("res://main.tscn")    # le jardin
+	else:
+		Classement.recommencer_niveau()   # chrono remis au début du niveau + niveau rechargé
 
 
 func _on_menu_button_pressed() -> void:

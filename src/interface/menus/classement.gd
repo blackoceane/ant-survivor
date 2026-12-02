@@ -1,8 +1,8 @@
 extends Control
 
-# Écran LEADERBOARD : les 5 meilleurs temps (le plus petit gagne).
+# Écran CLASSEMENT : les 5 meilleurs temps (le plus petit gagne).
 # On l'ouvre de deux façons :
-#   - depuis les Options (bouton LEADERBOARD) : il est posé PAR-DESSUS les Options ;
+#   - depuis les Options (bouton CLASSEMENT) : il est posé PAR-DESSUS les Options ;
 #   - après un nouveau record : il est la scène principale.
 
 func _ready() -> void:

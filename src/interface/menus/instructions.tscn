@@ -45,18 +45,27 @@ theme_override_constants/shadow_offset_x = 3
 theme_override_constants/shadow_offset_y = 4
 theme_override_constants/outline_size = 10
 theme_override_fonts/font = ExtResource("3_h5rkf")
-theme_override_font_sizes/font_size = 48
+theme_override_font_sizes/font_size = 30
 text = "INSTRUCTIONS"
 horizontal_alignment = 1
 
 [node name="Texte" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1555502070]
 layout_mode = 2
-text = "FLÈCHES : SE DÉPLACER
-ESPACE : TIRER DES GRAINES
-P : PAUSE
-CTRL+M : COUPER LE SON
+theme_override_font_sizes/font_size = 12
+text = "BUT : SAUVE TON AMIE LA FOURMI, TROUVE LES 5 AMAS
+DE GRAINES DANS LA GROTTE, PUIS SOIGNE LA REINE !
 
-ATTENTION : 5 MORSURES = 1 CŒUR EN MOINS"
+FLÈCHES : SE DÉPLACER        ESPACE : TIRER DES GRAINES
+E : SOIGNER LA REINE (QUAND ELLE EST SONNÉE)
+ENTRÉE : LIRE LA SUITE D'UN DIALOGUE
+P : PAUSE        CTRL+M : COUPER LE SON
+F12 : DONNÉES TECHNIQUES
+
+5 MORSURES = 1 CŒUR EN MOINS
+ATTENTION À LA BARRE D'INFECTION DE LA REINE !
+
+TRICHES : F1 F2 F3 = NIVEAUX 1 2 3
+F4 = VICTOIRE  ·  F6 = DÉFAITE  ·  F9 = CLASSEMENT"
 horizontal_alignment = 1
 
 [node name="RetourButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=389580727]

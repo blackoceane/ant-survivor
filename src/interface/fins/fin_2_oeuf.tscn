@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://mefm39egnvfg4"]
 
+[ext_resource type="PackedScene" path="res://interface/menus/game_over.tscn" id="0_gameover"]
 [ext_resource type="Script" uid="uid://c0c3upo0fotgw" path="res://interface/fins/fin_2_oeuf.gd" id="0_script"]
 [ext_resource type="Texture2D" uid="uid://c50d0w123m61b" path="res://assets/images/reine/oeuf_royal.png" id="1_oeuf"]
 [ext_resource type="Texture2D" uid="uid://34xe1bfuydxx" path="res://assets/personnages/one_single_cartoon_zombi-Idle-spritesheet(1)/one_single_cartoon_zombi-Idle.png" id="2_zombie"]
@@ -275,79 +276,11 @@ offset_bottom = 360.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="EcranTriste" type="CanvasLayer" parent="." unique_id=360876396]
-process_mode = 3
-layer = 11
-visible = false
-
-[node name="Voile" type="ColorRect" parent="EcranTriste" unique_id=854654655]
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 640.0
-offset_bottom = 360.0
-mouse_filter = 2
-color = Color(0.02, 0.03, 0.08, 0.88)
-
-[node name="CenterContainer" type="CenterContainer" parent="EcranTriste" unique_id=1237570931]
-offset_right = 640.0
-offset_bottom = 360.0
-
-[node name="VBoxContainer" type="VBoxContainer" parent="EcranTriste/CenterContainer" unique_id=221104612]
-custom_minimum_size = Vector2(520, 0)
-layout_mode = 2
-theme = ExtResource("f_theme")
-
-[node name="Titre" type="Label" parent="EcranTriste/CenterContainer/VBoxContainer" unique_id=1878518984]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.7, 0.75, 0.9, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
-theme_override_colors/font_outline_color = Color(0.23137255, 0.13725491, 0.078431375, 1)
-theme_override_constants/shadow_offset_x = 3
-theme_override_constants/shadow_offset_y = 4
-theme_override_constants/outline_size = 10
-theme_override_fonts/font = ExtResource("f_font")
-theme_override_font_sizes/font_size = 40
-text = "LA REINE EST MORTE..."
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 3
-
-[node name="SousTitre" type="Label" parent="EcranTriste/CenterContainer/VBoxContainer" unique_id=1910555476]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
-theme_override_colors/font_outline_color = Color(0.23137255, 0.13725491, 0.078431375, 1)
-theme_override_constants/shadow_offset_x = 3
-theme_override_constants/shadow_offset_y = 4
-theme_override_constants/outline_size = 6
-theme_override_fonts/font = ExtResource("f_font")
-theme_override_font_sizes/font_size = 22
-text = "...mais un nouvel espoir est né."
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 3
-
-[node name="Espace" type="Control" parent="EcranTriste/CenterContainer/VBoxContainer" unique_id=1757366499]
-custom_minimum_size = Vector2(0, 10)
-layout_mode = 2
-
-[node name="ReessayerButton" type="Button" parent="EcranTriste/CenterContainer/VBoxContainer" unique_id=967738024]
-layout_mode = 2
-text = "RÉESSAYER LE NIVEAU 3"
-
-[node name="MenuButton" type="Button" parent="EcranTriste/CenterContainer/VBoxContainer" unique_id=1712885175]
-layout_mode = 2
-text = "MENU PRINCIPAL"
-
-[node name="Clic" type="AudioStreamPlayer" parent="EcranTriste" unique_id=1350945614]
-stream = ExtResource("f_clic")
-bus = &"Effets"
+[node name="GameOver" parent="." unique_id=279358952 instance=ExtResource("0_gameover")]
+rejouer_du_debut = true
 
 [node name="Musique" type="AudioStreamPlayer" parent="." unique_id=1400499066]
 stream = ExtResource("4_musique")
 volume_db = -8.0
 pitch_scale = 0.85
 bus = &"Musique"
-
-[connection signal="pressed" from="EcranTriste/CenterContainer/VBoxContainer/ReessayerButton" to="." method="_on_reessayer_button_pressed"]
-[connection signal="pressed" from="EcranTriste/CenterContainer/VBoxContainer/MenuButton" to="." method="_on_menu_button_pressed"]
