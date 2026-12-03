@@ -23,3 +23,14 @@ mono_crash.*.json
 *.exe
 # Uncomment if your project does not version PCK files as runtime dependencies.
 # *.pck
+
+# Fichiers de travail qui ne font pas partie du jeu (gardés sur mon ordinateur seulement)
+_a_supprimer/
+guide_jardin/
+guide_jardin_v2/
+prompts_environnements/
+prompts_style_cosy/
+videos_explications/
+jeu-scarabees-godot/
+main_avant_jardin_v2.tscn
+bami-jeu.png
