@@ -48,9 +48,8 @@ Je garde les cases de sol dans un dictionnaire (`cases_sol`). Ça me permet de v
 *La grotte générée au hasard, avec les amas de graines à ramasser.*
 
 Sources :
-- RogueBasin, *Random Walk Cave Generation* : https://chizaruu.github.io/roguebasin/random_walk_cave_generation
-- Kim Pedersen, *Procedural Level Generation in Games Tutorial* (Kodeco) : https://www.kodeco.com/?p=49502
-- Documentation de Godot sur les TileMapLayer : https://docs.godotengine.org/fr/4.x/classes/class_tilemaplayer.html
+- Les notes de cours et les projets de départ de mon professeur, Nicolas Bourré : https://www.nicolasbourre.com/0sw_notes_cours
+- Claude (Anthropic), une intelligence artificielle qui m'a aidée à comprendre la marche aléatoire et à écrire le code
 
 ### Les dialogues sur le parchemin
 
@@ -76,6 +75,11 @@ Quand un dialogue commence, je mets le jeu en pause pour que les fourmis zombies
 *Le même parchemin réutilisé dans la fin où la reine est guérie.*
 
 Sources :
-- Documentation de Godot sur les Tween : https://docs.godotengine.org/fr/4.x/classes/class_tween.html
-- Documentation de Godot sur les Label (`visible_ratio`) : https://docs.godotengine.org/fr/4.x/classes/class_label.html
-- Documentation de Godot sur les autoloads : https://docs.godotengine.org/fr/4.x/tutorials/scripting/singletons_autoload.html
+- Les notes de cours et les projets de départ de mon professeur, Nicolas Bourré : https://www.nicolasbourre.com/0sw_notes_cours
+- Claude (Anthropic), une intelligence artificielle qui m'a aidée à construire le système de dialogue et à comprendre les Tween et les signaux
+
+## Mes sources
+
+- Coding with Russ, *Godot Top-Down Action Game Tutorial* (série de vidéos sur YouTube que j'ai suivie au début pour le déplacement et les animations du joueur) : https://www.youtube.com/playlist?list=PLjcN1EyupaQkpgVN3CEeaetxxCrxo4F7v
+- Les notes de cours et les projets de départ de mon professeur, Nicolas Bourré : https://www.nicolasbourre.com/0sw_notes_cours
+- Claude (Anthropic), une intelligence artificielle que j'ai utilisée pour m'aider à programmer et à comprendre mon code
