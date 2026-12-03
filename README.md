@@ -47,10 +47,6 @@ Je garde les cases de sol dans un dictionnaire (`cases_sol`). Ça me permet de v
 
 *La grotte générée au hasard, avec les amas de graines à ramasser.*
 
-Sources :
-- Les notes de cours et les projets de départ de mon professeur, Nicolas Bourré : https://www.nicolasbourre.com/0sw_notes_cours
-- Claude (Anthropic), une intelligence artificielle qui m'a aidée à comprendre la marche aléatoire et à écrire le code
-
 ### Les dialogues sur le parchemin
 
 Le code est dans `src/interface/dialogue/dialogue.gd` (avec la scène `dialogue.tscn`).
@@ -73,10 +69,6 @@ Quand un dialogue commence, je mets le jeu en pause pour que les fourmis zombies
 ![Le parchemin dans la fin 1](docs/captures/fin_reine_guerie.png)
 
 *Le même parchemin réutilisé dans la fin où la reine est guérie.*
-
-Sources :
-- Les notes de cours et les projets de départ de mon professeur, Nicolas Bourré : https://www.nicolasbourre.com/0sw_notes_cours
-- Claude (Anthropic), une intelligence artificielle qui m'a aidée à construire le système de dialogue et à comprendre les Tween et les signaux
 
 ## Mes sources
 
