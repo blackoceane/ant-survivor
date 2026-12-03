@@ -1,17 +1,18 @@
 extends Node
 
-# CLASSEMENT (leaderboard) — autoload « Classement ».
-# 1. Il chronomètre la partie entière (jardin + grotte + reine), pas seulement un niveau.
-# 2. Il garde les 5 meilleurs temps (le plus PETIT temps gagne) dans un fichier JSON.
-#    user:// = un dossier personnel du joueur que Godot choisit (il reste même si on quitte le jeu).
+# CLASSEMENT — AUTOLOAD 
+# 1- Il chronomètre la partie entière (jardin + grotte + reine), pas seulement un niveau
+# 2- Il garde les 5 meilleurs temps (le plus PETIT temps gagne) dans un fichier JSON
+# 3- Sauvegarder la partie (niveau atteint + chrono)
+#  user:// = un dossier personnel du joueur que Godot choisit (il reste même si on quitte le jeu)
 
 const FICHIER = "user://classement.json"
-const TAILLE_MAX = 5
+const TAILLE_MAX = 5 # nombre de temps qui sont dans le classement 
 const SCENE_RECORD = "res://interface/menus/nouveau_record.tscn"
 
-# SAUVEGARDE DE LA PARTIE (un seul emplacement, pas de nom) : le niveau atteint + le chrono.
+# SAUVEGARDE DE LA PARTIE (un seul emplacement, pas de nom) : le niveau atteint + le chrono
 const FICHIER_PARTIE = "user://sauvegarde.json"
-const SCENES_NIVEAUX = {1: "res://main.tscn", 2: "res://niveaux/grotte/grotte.tscn", 3: "res://niveaux/reine/salle_reine.tscn"}   # 3 : pas encore créée
+const SCENES_NIVEAUX = {1: "res://main.tscn", 2: "res://niveaux/grotte/grotte.tscn", 3: "res://niveaux/reine/salle_reine.tscn"}   
 
 var temps : float = 0.0           # secondes écoulées depuis JOUER
 var en_cours : bool = false       # vrai pendant une partie (faux dans les menus)
@@ -44,7 +45,7 @@ func _process(delta: float) -> void:
 		temps += delta
 
 
-# Appelée par le bouton JOUER (et par la triche F1) : le chrono repart de zéro.
+#  le chrono repart de zéro.
 func nouvelle_partie() -> void:
 	temps = 0.0
 	en_cours = true
@@ -78,7 +79,7 @@ func sauvegarder() -> void:
 	if f != null:
 		f.store_string(JSON.stringify(scores))
 
-
+#creation du fichier 
 func charger() -> void:
 	if not FileAccess.file_exists(FICHIER):
 		return                            # première partie : pas encore de fichier
