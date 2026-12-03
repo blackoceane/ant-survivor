@@ -4,7 +4,7 @@ Fait par **Océane Joyce Tiedjom Litchap** (projet de session 420-0SW)
 
 ![Le menu du jeu](docs/captures/menu.png)
 
-Mon jeu est un jeu 2D vu de dessus fait avec Godot 4. Je me suis inspirée de *Nuclear Throne*. Dans le jardin, une fumée verte rend les fourmis malades et elles deviennent des zombies. On joue Abdoul, un enfant avec un lance-pierre qui tire des graines pour les soigner. Il doit sauver son amie fourmi, trouver 5 amas de graines dans la fourmilière, puis assommer la reine et la soigner avant la fin du temps. Il y a deux fins : si on y arrive, la reine guérit et on peut écrire son nom dans le classement. Sinon, la reine meurt, mais l'amie trouve un œuf royal.
+Mon jeu est un jeu 2D vu de dessus fait avec Godot 4. Je me suis inspirée du film *arthur et les minimouse*. Dans le jardin, une fumée verte rend les fourmis malades et elles deviennent des zombies. On joue Abdoul, un enfant avec un lance-pierre qui tire des graines pour les soigner. Il doit sauver son amie fourmi, trouver 5 amas de graines dans la fourmilière, puis assommer la reine et la soigner avant la fin du temps. Il y a deux fins : si on y arrive, la reine guérit et on peut écrire son nom dans le classement. Sinon, la reine meurt, mais l'amie trouve un œuf royal.
 
 Toutes les touches pour jouer sont expliquées dans le jeu, dans **Options → Instructions**.
 
@@ -30,7 +30,7 @@ Dans ce document, je parle de deux choses que j'ai programmées : la grotte qui 
 
 Le code est dans `src/niveaux/grotte/generation_grotte.gd` et il sert dans la scène du niveau 2, `src/niveaux/grotte/grotte.tscn`.
 
-Je ne voulais pas dessiner la grotte à la main, parce que le joueur aurait toujours la même. J'ai utilisé une idée qui s'appelle la **marche aléatoire** (en anglais *random walk* ou *drunkard's walk*). Je l'imagine comme une petite fourmi qui creuse : elle part du milieu et, à chaque pas, elle choisit une direction au hasard (haut, bas, gauche ou droite). Partout où elle passe, ça devient du sol. Je la laisse faire 1200 pas, et je l'empêche de sortir d'un grand carré. Comme elle avance toujours d'une case à côté, tous les chemins sont reliés entre eux, donc le joueur ne peut jamais rester bloqué. Et à chaque partie, la grotte est différente.
+Je ne voulais pas dessiner la grotte à la main, parce que le joueur aurait toujours la même. J'ai utilisé une idée qui s'appelle la **marche aléatoire** . Je l'imagine comme une petite fourmi qui creuse : elle part du milieu et, à chaque pas, elle choisit une direction au hasard (haut, bas, gauche ou droite). Partout où elle passe, ça devient du sol. Je la laisse faire 1200 pas, et je l'empêche de sortir d'un grand carré. Comme elle avance toujours d'une case à côté, tous les chemins sont reliés entre eux, donc le joueur ne peut jamais rester bloqué. Et à chaque partie, la grotte est différente.
 
 ```gdscript
 for _i in nb_pas:
