@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://71kvj61ceuvw6"]
+
+[ext_resource type="Texture2D" uid="uid://ct6v8eqbvg27n" path="res://assets/images/reine/oeufs_tas.png" id="1_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(44, 17)
+
+[node name="OeufsTas" type="StaticBody2D" unique_id=1345315469]
+scale = Vector2(1.5, 1.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1811312494]
+texture = ExtResource("1_tex")
+offset = Vector2(0, -21.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1079693493]
+position = Vector2(0, -8.5)
+shape = SubResource("RectangleShape2D_1")

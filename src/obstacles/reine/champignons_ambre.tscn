@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://x5hh6455tfjgv"]
+
+[ext_resource type="Texture2D" uid="uid://b6l77n3vuphls" path="res://assets/images/reine/champignons_ambre.png" id="1_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(51, 19)
+
+[node name="ChampignonsAmbre" type="StaticBody2D" unique_id=1689892146]
+scale = Vector2(1.5, 1.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=668561101]
+texture = ExtResource("1_tex")
+offset = Vector2(0, -24.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1127832785]
+position = Vector2(0, -9.5)
+shape = SubResource("RectangleShape2D_1")

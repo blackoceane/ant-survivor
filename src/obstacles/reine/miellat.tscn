@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dgaj9gxbenyjq"]
+
+[ext_resource type="Texture2D" uid="uid://0guufkoywhwv" path="res://assets/images/reine/miellat.png" id="1_tex"]
+
+[node name="Miellat" type="Node2D" unique_id=846013368]
+scale = Vector2(1.5, 1.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1393384711]
+texture = ExtResource("1_tex")
+offset = Vector2(0, -16.5)

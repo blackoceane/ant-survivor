@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://pf2dhod0docis"]
+
+[ext_resource type="Texture2D" uid="uid://pmyeu04lrc3d" path="res://assets/images/reine/parasites_rideau.png" id="1_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(90, 22)
+
+[node name="ParasitesRideau" type="StaticBody2D" unique_id=1000094241]
+scale = Vector2(2.5, 2.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=409785426]
+texture = ExtResource("1_tex")
+offset = Vector2(0, -28.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1261114102]
+position = Vector2(0, -11.0)
+shape = SubResource("RectangleShape2D_1")

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://0000g50dmen3k"]
+
+[ext_resource type="Texture2D" uid="uid://ccvdq8yu1a25a" path="res://assets/images/reine/nourriture.png" id="1_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(54, 14)
+
+[node name="Nourriture" type="StaticBody2D" unique_id=336069244]
+scale = Vector2(1.5, 1.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=830259658]
+texture = ExtResource("1_tex")
+offset = Vector2(0, -17.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1390051972]
+position = Vector2(0, -7.0)
+shape = SubResource("RectangleShape2D_1")

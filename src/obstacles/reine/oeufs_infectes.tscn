@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://efr5edt3sywb4"]
+
+[ext_resource type="Texture2D" uid="uid://d3habn1orcnp3" path="res://assets/images/reine/oeufs_infectes.png" id="1_tex"]
+
+[node name="OeufsInfectes" type="Node2D" unique_id=863353364]
+scale = Vector2(1.5, 1.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=460881139]
+texture = ExtResource("1_tex")
+offset = Vector2(0, -17.0)

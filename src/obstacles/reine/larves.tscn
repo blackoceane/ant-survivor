@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://i2r1wyojfljoo"]
+
+[ext_resource type="Texture2D" uid="uid://bp5su5452eceb" path="res://assets/images/reine/larves.png" id="1_tex"]
+
+[node name="Larves" type="Node2D" unique_id=125905231]
+scale = Vector2(1.5, 1.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1141449535]
+texture = ExtResource("1_tex")
+offset = Vector2(0, -16.0)
